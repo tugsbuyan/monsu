@@ -108,36 +108,33 @@
       <!-- ============================================== -->
       <section id="screen-1" class="screen-view space-y-4">
         
-        <!-- [ХАМГИЙН ЭХЭНД] Хичээл сонголт (수강신청) гэж юу вэ? болон системтэй танилцах албан зарын карт -->
+        <!-- [ХАМГИЙН ЭХЭНД] Хичээл сонголт (수강신청) гэж юу вэ? болон системтэй танилцах карт -->
         <div class="bg-gradient-to-br from-blue-950 via-slate-900 to-indigo-950 text-white p-4.5 rounded-2xl shadow-md border border-blue-900/40 space-y-3.5">
           
           <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
             <span class="text-[11px] font-bold bg-blue-500/20 text-blue-300 border border-blue-400/30 px-2.5 py-0.5 rounded-full flex items-center">
               <i data-lucide="info" class="w-3 h-3 mr-1.5 text-blue-300"></i>
-              <span>Хичээл сонголтын тайлбар (수강신청 안내)</span>
+              <span>Хичээл сонголтын үндсэн ойлголт (수강신청 안내)</span>
             </span>
-            <button onclick="openImageModal('sugang_info')" class="text-[10px] text-blue-200 hover:text-white underline flex items-center transition-colors">
-              <i data-lucide="image" class="w-3 h-3 mr-1"></i>
-              <span>Эх зарын зураг харах</span>
-            </button>
+            <span class="text-[10px] text-slate-400">1-р дамжаа / Бакалавр</span>
           </div>
 
-          <!-- 가. 수강신청이란? -->
+          <!-- Хичээл сонголт гэж юу вэ? -->
           <div>
-            <h3 class="text-sm font-bold flex items-center text-white">
-              <span class="w-5 h-5 rounded-md bg-blue-600 text-white text-[11px] font-black flex items-center justify-center mr-1.5 flex-shrink-0">가</span>
-              <span>Хичээл сонголт гэж юу вэ? <span class="text-blue-300 font-normal text-xs">(수강신청이란?)</span></span>
+            <h3 class="text-sm font-bold text-white flex items-center">
+              <i data-lucide="help-circle" class="w-4 h-4 mr-1.5 text-blue-400"></i>
+              <span>Хичээл сонголт гэж юу вэ? <span class="text-blue-300 font-normal text-xs">(수강신청)</span></span>
             </h3>
             <p class="text-xs text-slate-300 mt-1.5 leading-relaxed bg-white/5 p-2.5 rounded-xl border border-white/10">
               Сургуулиас тухайн улиралд нээгдсэн хичээлүүд <span class="text-amber-300 font-medium">(개설과목)</span> болон хичээллэх цагийн хуваарийг <span class="text-amber-300 font-medium">(개설시간)</span> сайтар нягтлан үзээд, өөрийн судлахыг хүссэн хичээлүүдийг оюутан өөрөө сонгон бүртгүүлэхийг хэлнэ.
             </p>
           </div>
 
-          <!-- 나. 수강신청 절차 및 홈페이지 안내 -->
+          <!-- Хичээл сонголтын систем ба вэбсайт -->
           <div class="space-y-2 pt-1 border-t border-white/10">
-            <h3 class="text-sm font-bold flex items-center text-white">
-              <span class="w-5 h-5 rounded-md bg-indigo-600 text-white text-[11px] font-black flex items-center justify-center mr-1.5 flex-shrink-0">나</span>
-              <span>Хичээл сонголтын албан систем <span class="text-blue-300 font-normal text-xs">(수강신청시스템 개요)</span></span>
+            <h3 class="text-sm font-bold text-white flex items-center">
+              <i data-lucide="monitor" class="w-4 h-4 mr-1.5 text-indigo-400"></i>
+              <span>Хичээл сонголтын албан систем <span class="text-blue-300 font-normal text-xs">(수강신청시스템)</span></span>
             </h3>
             <p class="text-[11px] text-slate-300 leading-relaxed">
               Хичээл сонголт хийх оюутан сургуулийн албан сайт дахь <strong>Нэгдсэн мэдээллийн систем (종합정보시스템)</strong> - <strong>Хичээл сонголт (수강신청)</strong> баннерыг дарах эсвэл доорх шууд хаягаар нэвтэрнэ:
@@ -186,10 +183,10 @@
                   Мэргэжил тус бүрийн линк / 전공별 링크
                 </span>
                 <h3 class="text-sm font-bold mt-0.5">
-                  <span>27 мэргэжлийн сургалтын хөтөлбөр (교육과정)</span>
+                  <span>27 мэргэжлийн бакалаврын сургалтын хөтөлбөр</span>
                 </h3>
                 <p class="text-[11px] text-indigo-100 mt-0.5">
-                  Өөрийн мэргэжлийг сонгож албан хичээлийн төлөвлөгөөгөө шалгах →
+                  Өөрийн мэргэжлийг сонгож бакалаврын хичээлийн төлөвлөгөөгөө шалгах →
                 </p>
               </div>
             </div>
@@ -230,28 +227,25 @@
 
 
       <!-- ============================================== -->
-      <!-- [Дэлгэц 2] 27 Мэргэжлийн сургалтын хөтөлбөр (교육과정) шалгах -->
+      <!-- [Дэлгэц 2] 27 Мэргэжлийн бакалаврын сургалтын хөтөлбөр (교육과정) -->
       <!-- ============================================== -->
       <section id="screen-2" class="screen-view hidden space-y-4">
         
         <!-- Танилцуулга карт -->
         <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-2">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center space-x-2">
-              <div class="p-1.5 bg-brand-100 text-brand-700 rounded-lg">
-                <i data-lucide="book-marked" class="w-4 h-4"></i>
-              </div>
-              <h3 class="text-sm font-bold text-slate-800">
-                <span>Гадаад оюутны 27 мэргэжлийн албан линк</span>
-              </h3>
+          <div class="flex items-center space-x-2">
+            <div class="p-1.5 bg-brand-100 text-brand-700 rounded-lg">
+              <i data-lucide="book-marked" class="w-4 h-4"></i>
             </div>
-            <button onclick="openImageModal('majors_table')" class="text-[10px] text-brand-700 bg-brand-50 hover:bg-brand-100 border border-brand-200 px-2 py-1 rounded-lg flex items-center transition-colors">
-              <i data-lucide="image" class="w-3 h-3 mr-1"></i>
-              <span>Элсэлтийн хүснэгт харах</span>
-            </button>
+            <div>
+              <h3 class="text-sm font-bold text-slate-800">
+                <span>Бакалаврын түвшний 27 мэргэжлийн албан линк</span>
+              </h3>
+              <p class="text-[10px] text-slate-400 font-medium">Магистр, докторын мэдээлэл ороогүй, зөвхөн бакалаврын (학부/학사) хөтөлбөр</p>
+            </div>
           </div>
           <p class="text-xs text-slate-600 leading-relaxed">
-            Ханбат их сургуулийн гадаад оюутан элсүүлдэг 27 мэргэжлийн 100% шалгагдсан албан ёсны <strong>сургалтын хөтөлбөрийн самбар (교육과정 게시판)</strong> болон тэнхимийн вэб сайт руу шууд холбогдоно.
+            Ханбат их сургуулийн гадаад оюутан элсүүлдэг 27 мэргэжлийн 100% шалгагдсан <strong>бакалаврын сургалтын хөтөлбөрийн самбар (학부 교육과정 게시판)</strong> болон тэнхимийн вэб сайт руу шууд холбогдоно.
           </p>
         </div>
 
@@ -454,35 +448,14 @@
       </button>
     </nav>
 
-    <!-- 4. Интерактив Зураг харах цонх (Image Preview Modal) -->
-    <div id="image-modal" class="fixed inset-0 z-50 bg-black/80 hidden items-center justify-center p-4 backdrop-blur-sm" onclick="closeImageModal()">
-      <div class="bg-white rounded-2xl max-w-sm w-full overflow-hidden shadow-2xl space-y-3 p-3" onclick="event.stopPropagation()">
-        <div class="flex items-center justify-between pb-2 border-b border-slate-100">
-          <h4 id="modal-image-title" class="text-xs font-bold text-slate-900">Албан зарын эх зураг</h4>
-          <button onclick="closeImageModal()" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
-            <i data-lucide="x" class="w-4 h-4"></i>
-          </button>
-        </div>
-        <div class="max-h-[75vh] overflow-auto rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-center">
-          <img id="modal-image-elem" src="" alt="Notice Document" class="w-full h-auto object-contain">
-        </div>
-        <div class="pt-1">
-          <button onclick="closeImageModal()" class="w-full py-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-bold transition-colors">
-            Хаах (닫기)
-          </button>
-        </div>
-      </div>
-    </div>
-
   </div>
 
   <!-- JavaScript Логик -->
   <script>
     // ==========================================
-    // 1. Өгөгдлийн сан (Data Definitions)
+    // 1. Өгөгдлийн сан (Зөвхөн бакалаврын түвшний 27 мэргэжил)
     // ==========================================
 
-    // Гадаад оюутан элсүүлдэг албан ёсны 27 мэргэжил (Зураг 1-ийн дагуу 100% шалгагдсан)
     const DEPARTMENTS = [
       // 1. 공과대학 (Инженер - 6)
       {
@@ -510,7 +483,7 @@
         nameKo: '건축설비시스템공학과',
         nameMn: 'Барилгын инженерийн систем',
         deptUrl: 'https://www.hanbat.ac.kr/bse/index.do',
-        curriculumUrl: 'https://www.hanbat.ac.kr/bbs/BBSMSTR_000000000379.do'
+        curriculumUrl: 'https://www.hanbat.ac.kr/prog/bbsArticle/BBSMSTR_000000000374/list.do'
       },
       {
         id: 'advance',
@@ -632,7 +605,7 @@
         nameKo: '건축공학과',
         nameMn: 'Барилгын инженерийн тэнхим',
         deptUrl: 'https://www.hanbat.ac.kr/archi/index.do',
-        curriculumUrl: 'https://www.hanbat.ac.kr/prog/bbsArticle/BBSMSTR_000000000635/list.do'
+        curriculumUrl: 'https://www.hanbat.ac.kr/prog/bbsArticle/BBSMSTR_000000000286/list.do'
       },
       {
         id: 'arch',
@@ -650,7 +623,7 @@
         nameKo: '도시공학과',
         nameMn: 'Хот төлөвлөлтийн инженер',
         deptUrl: 'https://www.hanbat.ac.kr/urban/index.do',
-        curriculumUrl: 'https://www.hanbat.ac.kr/prog/bbsArticle/BBSMSTR_000000000301/list.do'
+        curriculumUrl: 'https://www.hanbat.ac.kr/prog/bbsArticle/BBSMSTR_000000000295/list.do'
       },
 
       // 4. 디자인 (Дизайн - 2)
@@ -670,7 +643,7 @@
         nameKo: '시각·영상디자인학과',
         nameMn: 'Визуал & Видео дизайн',
         deptUrl: 'https://www.hanbat.ac.kr/vdesign/index.do',
-        curriculumUrl: 'https://www.hanbat.ac.kr/prog/bbsArticle/BBSMSTR_000000000279/list.do'
+        curriculumUrl: 'https://www.hanbat.ac.kr/prog/bbsArticle/BBSMSTR_000000000313/list.do'
       },
 
       // 5. 인문사회대학 (Хүмүүнлэг, Нийгэм - 4)
@@ -690,7 +663,7 @@
         nameKo: '영어영문학과',
         nameMn: 'Англи хэл, уран зохиол',
         deptUrl: 'https://www.hanbat.ac.kr/english/index.do',
-        curriculumUrl: 'https://www.hanbat.ac.kr/prog/bbsArticle/BBSMSTR_000000000611/list.do'
+        curriculumUrl: 'https://www.hanbat.ac.kr/prog/bbsArticle/BBSMSTR_000000000261/list.do'
       },
       {
         id: 'japanese',
@@ -699,7 +672,7 @@
         nameKo: '일본어과',
         nameMn: 'Япон хэлний тэнхим',
         deptUrl: 'https://www.hanbat.ac.kr/japanese/index.do',
-        curriculumUrl: 'https://www.hanbat.ac.kr/prog/bbsArticle/BBSMSTR_000000000250/list.do'
+        curriculumUrl: 'https://www.hanbat.ac.kr/prog/bbsArticle/BBSMSTR_000000000242/list.do'
       },
       {
         id: 'chinese',
@@ -708,7 +681,7 @@
         nameKo: '중국어과',
         nameMn: 'Хятад хэлний тэнхим',
         deptUrl: 'https://www.hanbat.ac.kr/chinese/index.do',
-        curriculumUrl: 'https://www.hanbat.ac.kr/prog/bbsArticle/BBSMSTR_000000000259/list.do'
+        curriculumUrl: 'https://www.hanbat.ac.kr/prog/bbsArticle/BBSMSTR_000000000613/list.do'
       },
 
       // 6. 경상대학 (Бизнес, Эдийн засаг - 3)
@@ -788,7 +761,7 @@
       {
         termKo: '학점',
         termMn: 'Кредит / Цаг',
-        descMn: 'Тухайн хичээлийг амжилттай судалж дуусгасны дараа авах үнэлгээний нэгж юм. 1-р дамжааны оюутнууд нэг улиралд ихэвчлэн 15~19 кредит сонгодог ба сургуулиа төгсөхөд нийт 130~140 кредит шаардлагатай байдаг.',
+        descMn: 'Тухайн хичээлийг амжилттай судалж дуусгасны дараа авах үнэлгээний нэгж юм. 1-р дамжааны бакалаврын оюутнууд нэг улиралд ихэвчлэн 15~19 кредит сонгодог ба сургуулиа төгсөхөд нийт 130~140 кредит шаардлагатай байдаг.',
         tag: 'Хичээлийн нэгж'
       },
       {
@@ -800,7 +773,7 @@
       {
         termKo: '교양필수 / 교양선택',
         termMn: 'Ерөнхий заавал (교필) / сонгон (교선)',
-        descMn: 'Мэргэжлээс үл хамааран бүх оюутан судлах ерөнхий эрдмийн хичээлүүд юм. 1-р дамжаанд Их сургуулийн академик бичлэг (대학 글쓰기), Англи хэл (실용영어), Компьютер сэтгэлгээ зэрэг заавал хичээлүүдийг эхэлж шалгадаг.',
+        descMn: 'Мэргэжлээс үл хамааран бүх бакалаврын оюутан судлах ерөнхий эрдмийн хичээлүүд юм. 1-р дамжаанд Их сургуулийн академик бичлэг (대학 글쓰기), Англи хэл (실용영어), Компьютер сэтгэлгээ зэрэг заавал хичээлүүдийг эхэлж шалгадаг.',
         tag: 'Ерөнхий эрдэм'
       },
       {
@@ -820,7 +793,7 @@
     // ==========================================
     // 2. Аппликейшны төлөв хадгалалт (State)
     // ==========================================
-    const STORAGE_KEY = 'monsu_app_state_v7';
+    const STORAGE_KEY = 'monsu_app_state_v8';
 
     let state = {
       currentScreen: 1,
@@ -874,16 +847,13 @@
     function goToScreen(screenNumber) {
       state.currentScreen = screenNumber;
       
-      // Бүх дэлгэцийг нуух
       document.querySelectorAll('.screen-view').forEach(s => s.classList.add('hidden'));
       
-      // Сонгогдсон дэлгэцийг харуулах
       const activeScreen = document.getElementById(`screen-${screenNumber}`);
       if (activeScreen) {
         activeScreen.classList.remove('hidden');
       }
 
-      // Доод цэсний идэвхтэй төлөв засах
       for (let i = 1; i <= 4; i++) {
         const tabBtn = document.getElementById(`tab-${i}`);
         if (tabBtn) {
@@ -895,10 +865,8 @@
         }
       }
 
-      // Дээш гүйлгэх
       window.scrollTo({ top: 0, behavior: 'smooth' });
 
-      // Тухайн дэлгэцийн тусгай рендер
       if (screenNumber === 1) renderGuideScreen();
       if (screenNumber === 2) renderCurriculumScreen();
       if (screenNumber === 3) renderProgressScreen();
@@ -1062,13 +1030,13 @@
           <div class="border-b border-slate-100 pb-3 flex items-start justify-between">
             <div>
               <span class="text-[11px] font-semibold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-full inline-block mb-1">
-                ${dept.collegeMn} (${dept.collegeKo})
+                ${dept.collegeMn} (${dept.collegeKo}) · Бакалавр
               </span>
               <h3 class="text-base font-extrabold text-slate-900 leading-tight">
                 ${dept.nameMn}
               </h3>
               <p class="text-xs font-bold text-slate-600 mt-0.5 font-mono">
-                ${dept.nameKo}
+                ${dept.nameKo} (학사 / 학부)
               </p>
             </div>
             <a href="${dept.deptUrl}" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 transition-all" title="Тэнхимийн албан сайт">
@@ -1088,26 +1056,26 @@
           <div class="p-3 bg-amber-50/90 border border-amber-200 rounded-xl space-y-1 text-xs text-amber-900">
             <div class="flex items-center space-x-1.5 font-bold text-amber-800">
               <i data-lucide="info" class="w-4 h-4 text-amber-600 flex-shrink-0"></i>
-              <span>Хөтөлбөрөө хэрхэн шалгах вэ? (확인 방법)</span>
+              <span>Бакалаврын хөтөлбөрөө хэрхэн шалгах вэ? (학부 교육과정 확인)</span>
             </div>
             <p class="text-[11px] leading-relaxed">
-              1. Доорх хөх өнгийн <strong>[Сургалтын албан хөтөлбөр шууд харах]</strong> товчийг дарж тухайн тэнхимийн <strong>[교육과정]</strong> самбар руу шууд орно.<br>
-              2. Өөрийн элссэн оны (жишээ нь: 2026학년도, 2025학년도) сургалтын хөтөлбөрийг сонгон, 1-р дамжаанд үзэх хичээлүүдийнхээ жагсаалтыг татаж авна.
+              1. Доорх хөх өнгийн <strong>[Бакалаврын сургалтын албан хөтөлбөр шууд харах]</strong> товчийг дарж тухайн тэнхимийн <strong>[학부 교육과정]</strong> самбар руу шууд орно.<br>
+              2. Өөрийн элссэн оны (жишээ нь: 2026학년도, 2025학년도) сургалтын хөтөлбөрийг сонгон, 1-р дамжаанд үзэх бакалаврын хичээлүүдийнхээ жагсаалтыг шалгана.
             </p>
           </div>
 
           <!-- Үндсэн холбоосууд -->
           <div class="space-y-2 pt-1">
             
-            <!-- 1. Тэнхимийн сургалтын хөтөлбөрийн шууд самбар (100% шалгагдсан) -->
+            <!-- 1. Тэнхимийн бакалаврын сургалтын хөтөлбөрийн шууд самбар (100% шалгагдсан) -->
             <a href="${dept.curriculumUrl}" target="_blank" rel="noopener noreferrer" class="w-full bg-brand-700 hover:bg-brand-800 text-white font-bold py-3 px-4 rounded-xl text-xs flex items-center justify-between shadow-md transition-all group">
               <div class="flex items-center space-x-2.5">
                 <div class="w-7 h-7 rounded-lg bg-white/20 flex items-center justify-center flex-shrink-0">
                   <i data-lucide="book-open-check" class="w-4 h-4 text-white"></i>
                 </div>
                 <div class="text-left">
-                  <p class="font-bold text-xs">${dept.nameKo} албан 교육과정 шууд харах</p>
-                  <p class="text-[10px] text-brand-200 leading-none mt-0.5">Сургалтын хөтөлбөрийн албан самбар луу орох</p>
+                  <p class="font-bold text-xs">${dept.nameKo} бакалаврын 교육과정 шууд харах</p>
+                  <p class="text-[10px] text-brand-200 leading-none mt-0.5">Бакалаврын сургалтын албан самбар луу орох (학부 전용)</p>
                 </div>
               </div>
               <i data-lucide="chevron-right" class="w-4 h-4 text-brand-200 group-hover:translate-x-0.5 transition-transform"></i>
@@ -1125,25 +1093,19 @@
               <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
             </a>
 
-            <!-- 3. Линк хуулах товч -->
-            <button onclick="copyDeptLinks('${dept.nameKo}', '${dept.curriculumUrl}', '${dept.deptUrl}')" class="w-full bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 font-medium py-2 px-3 rounded-xl text-xs flex items-center justify-center transition-all">
-              <i data-lucide="copy" class="w-3.5 h-3.5 mr-1.5 text-slate-500"></i>
-              <span>Энэ тэнхимийн линкүүдийг хуулах (Хөтөлбөр & Сайт)</span>
-            </button>
-
-            <!-- 4. Сургуулийн нийт сургалтын хөтөлбөрийн эмхэтгэл PDF татах -->
+            <!-- 3. Сургуулийн нийт сургалтын хөтөлбөрийн эмхэтгэл PDF татах -->
             <a href="https://www.hanbat.ac.kr/prog/dataDetail/BULLETIN/view.do?pageIndex=1&pageUnit=100&detailNo=131" target="_blank" rel="noopener noreferrer" class="w-full bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-800 font-semibold py-2.5 px-4 rounded-xl text-xs flex items-center justify-between transition-all">
               <div class="flex items-center space-x-2.5">
                 <i data-lucide="file-down" class="w-4 h-4 text-brand-600"></i>
                 <div class="text-left">
                   <p class="font-bold text-xs">Ханбат их сургуулийн нэгдсэн хөтөлбөрийн лавлах (대학요람 PDF)</p>
-                  <p class="text-[10px] text-slate-500 leading-none mt-0.5">Бүх салбарын албан хичээлийн төлөвлөгөө</p>
+                  <p class="text-[10px] text-slate-500 leading-none mt-0.5">Бүх салбарын бакалаврын албан хичээлийн төлөвлөгөө</p>
                 </div>
               </div>
               <i data-lucide="external-link" class="w-3.5 h-3.5 text-slate-400"></i>
             </a>
 
-            <!-- 5. Хичээл сонголтын систем -->
+            <!-- 4. Хичээл сонголтын систем -->
             <a href="https://sugang.hanbat.ac.kr/" target="_blank" rel="noopener noreferrer" class="w-full bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-900 font-semibold py-2 px-4 rounded-xl text-xs flex items-center justify-between transition-all">
               <div class="flex items-center space-x-2.5">
                 <i data-lucide="log-in" class="w-4 h-4 text-blue-600"></i>
@@ -1160,11 +1122,6 @@
       `;
       saveState();
       lucide.createIcons();
-    }
-
-    function copyDeptLinks(nameKo, curriculumUrl, deptUrl) {
-      const textToCopy = `[Ханбат их сургууль - ${nameKo}]\nСургалтын хөтөлбөр: ${curriculumUrl}\nАлбан сайт: ${deptUrl}`;
-      copyToClipboard(textToCopy, `${nameKo} тэнхимийн линкүүд амжилттай хуулагдлаа!`);
     }
 
     // ==========================================
@@ -1274,7 +1231,7 @@
     }
 
     // ==========================================
-    // 8. Туслах функцууд (Copy & Modal)
+    // 8. Туслах функцууд
     // ==========================================
     function copyToClipboard(text, successMsg) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1286,30 +1243,6 @@
       } else {
         prompt('Хуулж авна уу:', text);
       }
-    }
-
-    function openImageModal(imageType) {
-      const modal = document.getElementById('image-modal');
-      const imgElem = document.getElementById('modal-image-elem');
-      const titleElem = document.getElementById('modal-image-title');
-
-      if (imageType === 'sugang_info') {
-        imgElem.src = 'assets/sugang_info.jpg';
-        titleElem.textContent = 'Хичээл сонголтын албан тайлбар ба систем (Зураг 2)';
-      } else if (imageType === 'majors_table') {
-        imgElem.src = 'assets/majors_table.jpg';
-        titleElem.textContent = 'Гадаад оюутны элсэлтийн 27 мэргэжлийн албан хүснэгт (Зураг 1)';
-      }
-
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      lucide.createIcons();
-    }
-
-    function closeImageModal() {
-      const modal = document.getElementById('image-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
     }
 
     // ==========================================
