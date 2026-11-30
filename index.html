@@ -1,9 +1,13 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="mn">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>monsu - 한밭대학교 신입 몽골 유학생 수강신청 가이드</title>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>monsu - Ханбат их сургуулийн хичээл сонголтын хөтөч (수강신청 가이드)</title>
+  
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Lucide Icons -->
@@ -16,6 +20,7 @@
             brand: {
               50: '#eff6ff',
               100: '#dbeafe',
+              200: '#bfdbfe',
               500: '#3b82f6',
               600: '#2563eb',
               700: '#1d4ed8',
@@ -33,7 +38,6 @@
       font-family: 'Pretendard', 'Noto Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
-    /* 모바일 프레임 스타일링 */
     .app-container {
       max-width: 440px;
       min-height: 100vh;
@@ -44,11 +48,6 @@
       display: flex;
       flex-direction: column;
     }
-    /* 언어 토글에 따른 텍스트 노출 제어 */
-    body.lang-ko .text-mn { display: none !important; }
-    body.lang-mn .text-ko { display: none !important; }
-    
-    /* 펄스 애니메이션 강조 */
     @keyframes highlight-pulse {
       0%, 100% { border-color: #3b82f6; box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4); }
       50% { border-color: #1d4ed8; box-shadow: 0 0 0 5px rgba(59, 130, 246, 0.15); }
@@ -56,7 +55,6 @@
     .pulse-card {
       animation: highlight-pulse 2s infinite ease-in-out;
     }
-    /* 검색/클릭 용어 하이라이트 */
     @keyframes term-flash {
       0%, 100% { background-color: #ffffff; }
       50% { background-color: #fef08a; border-color: #eab308; }
@@ -75,444 +73,482 @@
 </head>
 <body class="bg-slate-900 text-slate-800 antialiased min-h-screen flex justify-center selection:bg-brand-500 selection:text-white">
 
-  <!-- 스마트폰 프레임 래퍼 -->
-  <div class="app-container">
+  <!-- Гар утасны загвартай үндсэн хүрээ -->
+  <div class="app-container pb-20">
     
-    <!-- 1. 상단 글로벌 헤더 -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-100 px-4 py-3">
-      <div class="flex items-center justify-between mb-2.5">
+    <!-- 1. Дээд толгой хэсэг (Global Header) -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 px-4 py-3">
+      <div class="flex items-center justify-between">
         <div class="flex items-center space-x-2.5">
           <div class="w-8 h-8 rounded-xl bg-brand-900 text-white flex items-center justify-center font-bold text-sm tracking-tighter shadow-sm">
             M
           </div>
           <div>
-            <h1 class="text-base font-bold text-brand-900 leading-none">monsu</h1>
-            <p class="text-[10px] text-slate-500 font-medium">한밭대 수강신청 가이드</p>
+            <div class="flex items-center space-x-1.5">
+              <h1 class="text-base font-bold text-brand-900 leading-none">monsu</h1>
+              <span class="text-[9px] font-bold bg-brand-100 text-brand-800 px-1.5 py-0.5 rounded">한밭대학교</span>
+            </div>
+            <p class="text-[10px] text-slate-500 font-medium mt-0.5">Монгол оюутны хичээл сонголтын хөтөч</p>
           </div>
         </div>
 
-        <!-- 초기화 버튼 -->
-        <button onclick="resetAllData()" class="text-xs text-slate-400 hover:text-rose-600 flex items-center transition-colors px-2 py-1 rounded-lg hover:bg-slate-50" title="Шинэчлэх / 초기화">
+        <!-- Төлөв дахин эхлүүлэх товч -->
+        <button onclick="resetAllData()" class="text-xs text-slate-400 hover:text-rose-600 flex items-center transition-colors px-2 py-1 rounded-lg hover:bg-slate-50" title="Тэмдэглэгээг шинэчлэх (초기화)">
           <i data-lucide="rotate-ccw" class="w-3.5 h-3.5 mr-1"></i>
-          <span class="text-[11px] font-medium">초기화</span>
-        </button>
-      </div>
-
-      <!-- 다국어 모드 토글 (Both / MN / KO) -->
-      <div class="flex bg-slate-100 p-0.5 rounded-lg text-xs font-semibold text-slate-600">
-        <button onclick="setLanguageMode('both')" id="btn-lang-both" class="flex-1 py-1 rounded-md text-center transition-all bg-white text-brand-900 shadow-sm font-bold">
-          한국어 + Монгол
-        </button>
-        <button onclick="setLanguageMode('mn')" id="btn-lang-mn" class="flex-1 py-1 rounded-md text-center transition-all hover:text-slate-900">
-          Монгол
-        </button>
-        <button onclick="setLanguageMode('ko')" id="btn-lang-ko" class="flex-1 py-1 rounded-md text-center transition-all hover:text-slate-900">
-          한국어
+          <span class="text-[11px] font-medium">Шинэчлэх</span>
         </button>
       </div>
     </header>
 
-    <!-- 2. 메인 컨텐츠 영역 (화면 1~4 전환) -->
-    <main class="flex-1 p-4 pb-20 custom-scroll overflow-y-auto">
+    <!-- 2. Дэлгэцүүдийн үндсэн агуулга (Main Content) -->
+    <main class="flex-1 p-4 space-y-4">
 
       <!-- ============================================== -->
-      <!-- [화면 1] 수강신청 안내 & 체크리스트 (Guide Screen) -->
+      <!-- [Дэлгэц 1] Хичээл сонголтын заавар & 4 алхам (Guide Screen) -->
       <!-- ============================================== -->
       <section id="screen-1" class="screen-view space-y-4">
         
-        <!-- 환영 배너 -->
-        <div class="bg-gradient-to-br from-brand-900 to-brand-700 text-white p-5 rounded-2xl shadow-sm relative overflow-hidden">
-          <div class="relative z-10">
-            <span class="inline-block bg-white/20 text-white text-[11px] font-medium px-2 py-0.5 rounded-full mb-2">
-              한밭대학교 국립대 · 몽골 유학생 가이드 (monsu)
+        <!-- [ХАМГИЙН ЭХЭНД] Хичээл сонголт (수강신청) гэж юу вэ? болон системтэй танилцах албан зарын карт -->
+        <div class="bg-gradient-to-br from-blue-950 via-slate-900 to-indigo-950 text-white p-4.5 rounded-2xl shadow-md border border-blue-900/40 space-y-3.5">
+          
+          <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+            <span class="text-[11px] font-bold bg-blue-500/20 text-blue-300 border border-blue-400/30 px-2.5 py-0.5 rounded-full flex items-center">
+              <i data-lucide="info" class="w-3 h-3 mr-1.5 text-blue-300"></i>
+              <span>Хичээл сонголтын тайлбар (수강신청 안내)</span>
             </span>
-            <h2 class="text-xl font-bold mb-1">
-              <span class="text-ko">신입 몽골 유학생 수강신청 가이드</span>
-              <span class="text-mn block text-base font-medium text-brand-100">Шинэ элсэгч монгол оюутны хичээл сонголт</span>
-            </h2>
-            <p class="text-xs text-brand-100 leading-relaxed mt-2">
-              <span class="text-ko">한밭대학교 첫 학기 수강신청을 몽골어와 쉬운 한국어로 안전하게 준비하세요!</span>
-              <span class="text-mn block">Ханбат их сургуулийн хичээл сонголтыг өөрийн хэлээр хялбархан бэлдээрэй.</span>
+            <button onclick="openImageModal('sugang_info')" class="text-[10px] text-blue-200 hover:text-white underline flex items-center transition-colors">
+              <i data-lucide="image" class="w-3 h-3 mr-1"></i>
+              <span>Эх зарын зураг харах</span>
+            </button>
+          </div>
+
+          <!-- 가. 수강신청이란? -->
+          <div>
+            <h3 class="text-sm font-bold flex items-center text-white">
+              <span class="w-5 h-5 rounded-md bg-blue-600 text-white text-[11px] font-black flex items-center justify-center mr-1.5 flex-shrink-0">가</span>
+              <span>Хичээл сонголт гэж юу вэ? <span class="text-blue-300 font-normal text-xs">(수강신청이란?)</span></span>
+            </h3>
+            <p class="text-xs text-slate-300 mt-1.5 leading-relaxed bg-white/5 p-2.5 rounded-xl border border-white/10">
+              Сургуулиас тухайн улиралд нээгдсэн хичээлүүд <span class="text-amber-300 font-medium">(개설과목)</span> болон хичээллэх цагийн хуваарийг <span class="text-amber-300 font-medium">(개설시간)</span> сайтар нягтлан үзээд, өөрийн судлахыг хүссэн хичээлүүдийг оюутан өөрөө сонгон бүртгүүлэхийг хэлнэ.
             </p>
           </div>
-          <div class="absolute -right-4 -bottom-4 w-28 h-28 bg-white/10 rounded-full blur-xl pointer-events-none"></div>
-        </div>
 
-        <!-- 학과별 교육과정 바로가기 배너 -->
-        <div class="bg-gradient-to-r from-indigo-700 to-brand-700 text-white p-4 rounded-2xl shadow-sm cursor-pointer hover:opacity-95 transition-all" onclick="goToScreen(2)">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center space-x-3">
-              <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center flex-shrink-0">
-                <i data-lucide="graduation-cap" class="w-5 h-5 text-white"></i>
+          <!-- 나. 수강신청 절차 및 홈페이지 안내 -->
+          <div class="space-y-2 pt-1 border-t border-white/10">
+            <h3 class="text-sm font-bold flex items-center text-white">
+              <span class="w-5 h-5 rounded-md bg-indigo-600 text-white text-[11px] font-black flex items-center justify-center mr-1.5 flex-shrink-0">나</span>
+              <span>Хичээл сонголтын албан систем <span class="text-blue-300 font-normal text-xs">(수강신청시스템 개요)</span></span>
+            </h3>
+            <p class="text-[11px] text-slate-300 leading-relaxed">
+              Хичээл сонголт хийх оюутан сургуулийн албан сайт дахь <strong>Нэгдсэн мэдээллийн систем (종합정보시스템)</strong> - <strong>Хичээл сонголт (수강신청)</strong> баннерыг дарах эсвэл доорх шууд хаягаар нэвтэрнэ:
+            </p>
+
+            <!-- URL Card & Direct Buttons -->
+            <div class="bg-blue-900/40 p-3 rounded-xl border border-blue-400/20 space-y-2">
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-slate-300 text-[11px] font-medium">Албан шууд холбоос (수강신청 URL):</span>
+                <span class="font-mono font-bold text-blue-200 text-xs">sugang.hanbat.ac.kr</span>
               </div>
-              <div>
-                <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-200 bg-white/10 px-2 py-0.5 rounded">
-                  주요 기능 / Гол боломж
-                </span>
-                <h3 class="text-sm font-bold mt-0.5">
-                  <span class="text-ko">전공별 교육과정 공식 링크 확인하기</span>
-                  <span class="text-mn block text-xs font-normal text-indigo-100">Мэргэжил бүрийн сургалтын хөтөлбөрийн линк шалгах</span>
-                </h3>
+              <div class="flex space-x-2">
+                <a href="https://sugang.hanbat.ac.kr/" target="_blank" rel="noopener noreferrer" class="flex-1 bg-blue-600 hover:bg-blue-500 text-white font-bold py-2.5 px-3 rounded-xl text-xs flex items-center justify-center shadow transition-all active:scale-[0.99]">
+                  <i data-lucide="external-link" class="w-3.5 h-3.5 mr-1.5"></i>
+                  <span>Систем рүү шууд орох</span>
+                </a>
+                <button onclick="copyToClipboard('https://sugang.hanbat.ac.kr/', 'Хичээл сонголтын системийн хаяг хуулагдлаа!')" class="bg-white/10 hover:bg-white/20 text-slate-200 py-2 px-3 rounded-xl text-xs flex items-center transition-all">
+                  <i data-lucide="copy" class="w-3.5 h-3.5 mr-1"></i>
+                  <span>Хуулах</span>
+                </button>
               </div>
             </div>
-            <i data-lucide="chevron-right" class="w-5 h-5 text-indigo-200"></i>
+
+            <!-- Mobile App Notice -->
+            <div class="bg-amber-400/10 border border-amber-400/30 p-2.5 rounded-xl text-xs text-amber-200 flex items-start space-x-2">
+              <i data-lucide="smartphone" class="w-4 h-4 text-amber-400 mt-0.5 flex-shrink-0"></i>
+              <div class="text-[11px] leading-relaxed">
+                <strong class="text-amber-300">Мобайл апп (모바일 수강신청):</strong><br>
+                App Store болон Google Play Store-оос <span class="bg-amber-300/20 px-1 py-0.5 rounded text-white font-bold">한밭대학교 수강신청</span> гэж хайж татан суулгаад гар утсаараа бүртгүүлэх боломжтой.
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Мэргэжил бүрийн сургалтын хөтөлбөр (교육과정) шалгах товч/карт (2-р дэлгэц рүү шилжих) -->
+        <div onclick="goToScreen(2)" class="cursor-pointer bg-gradient-to-r from-indigo-700 via-blue-600 to-sky-600 text-white p-4 rounded-2xl shadow-sm hover:shadow-md transition-all border border-indigo-500/30 group">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+              <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center flex-shrink-0 text-white">
+                <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-100 bg-white/15 px-2 py-0.5 rounded-full inline-block">
+                  Мэргэжил тус бүрийн линк / 전공별 링크
+                </span>
+                <h3 class="text-sm font-bold mt-0.5">
+                  <span>27 мэргэжлийн сургалтын хөтөлбөр (교육과정)</span>
+                </h3>
+                <p class="text-[11px] text-indigo-100 mt-0.5">
+                  Өөрийн мэргэжлийг сонгож албан хичээлийн төлөвлөгөөгөө шалгах →
+                </p>
+              </div>
+            </div>
+            <i data-lucide="chevron-right" class="w-5 h-5 text-indigo-200 group-hover:translate-x-1 transition-transform"></i>
           </div>
         </div>
 
-        <!-- 한밭대학교 공식 출처 연동 카드 -->
-        <div class="bg-gradient-to-r from-blue-900 to-slate-800 text-white p-4 rounded-2xl shadow-sm">
-          <div class="flex items-center justify-between mb-2">
-            <span class="text-[11px] font-semibold bg-white/20 px-2 py-0.5 rounded-full flex items-center">
-              <i data-lucide="building-2" class="w-3 h-3 mr-1"></i>
-              <span>한밭대학교 학사공지</span>
-            </span>
-            <span class="text-[10px] text-slate-300">공식 출처 연동</span>
-          </div>
-          <h3 class="text-sm font-bold leading-snug">
-            <span class="text-ko">수강 안내 및 통합학사시스템</span>
-            <span class="text-mn block text-xs font-normal text-blue-200">Хичээлийн албан зар болон нэгдсэн систем</span>
-          </h3>
-          <p class="text-xs text-slate-300 mt-1 mb-3">
-            <span class="text-ko">개설과목과 학사일정 원문 공지를 확인하고 통합학사시스템에서 신청하세요.</span>
-            <span class="text-mn block text-[11px]">Нээгдсэн хичээлүүдийг албан хуудаснаас шалган, системд нэвтэрч бүртгүүлнэ үү.</span>
-          </p>
-          <div class="flex space-x-2">
-            <a href="https://www.hanbat.ac.kr" target="_blank" rel="noopener noreferrer" class="flex-1 bg-white hover:bg-slate-100 text-brand-900 font-bold py-2 px-3 rounded-xl text-xs flex items-center justify-center shadow transition-all">
-              <i data-lucide="external-link" class="w-3.5 h-3.5 mr-1.5 text-brand-600"></i>
-              <span class="text-ko">한밭대 대표 포털</span>
-              <span class="text-mn ml-1">/ Сургуулийн сайт</span>
-            </a>
-            <a href="https://my.hanbat.ac.kr" target="_blank" rel="noopener noreferrer" class="bg-blue-800/80 hover:bg-blue-800 text-white font-medium py-2 px-3 rounded-xl text-xs flex items-center justify-center transition-all">
-              <i data-lucide="log-in" class="w-3.5 h-3.5 mr-1"></i>
-              <span>통합학사</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- 단계별 가이드 및 체크리스트 헤더 -->
+        <!-- 4 алхамт зааварчилгаа ба тэмдэглэх хэсэг -->
         <div class="flex items-center justify-between px-1">
           <div>
             <h3 class="text-sm font-bold text-slate-900 flex items-center">
               <i data-lucide="check-square" class="w-4 h-4 mr-1.5 text-brand-600"></i>
-              <span class="text-ko">신입생 수강신청 4단계 절차</span>
-              <span class="text-mn text-xs text-slate-500 font-normal"> / 4 алхам</span>
+              <span>Хичээл сонголтын үндсэн 4 алхам</span>
+              <span class="text-xs text-slate-400 font-normal ml-1">(4단계 절차)</span>
             </h3>
             <p class="text-[11px] text-slate-500">
-              <span class="text-ko">각 단계를 완료하면 체크해 주세요.</span>
-              <span class="text-mn">Алхмыг гүйцэтгэсэн бол тэмдэглэнэ үү.</span>
+              Алхам бүрийг хийж гүйцэтгэсэн бол баруун талын нүдийг чагтална уу.
             </p>
           </div>
           <span id="guide-progress-pill" class="text-xs font-bold bg-brand-100 text-brand-800 px-2.5 py-1 rounded-full">
-            0/4 완료
+            0/4 хийсэн
           </span>
         </div>
 
-        <!-- 단계별 체크리스트 목록 -->
+        <!-- 4 алхмын картууд (JS-ээр динамик) -->
         <div id="steps-container" class="space-y-3">
-          <!-- JS에서 렌더링 -->
+          <!-- JS dynamic render -->
         </div>
 
-        <!-- 하단 액션 버튼 -->
-        <div class="pt-2">
-          <button onclick="goToScreen(3)" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-3.5 px-4 rounded-xl shadow-md transition-all flex items-center justify-center space-x-2 active:scale-[0.99]">
-            <span class="text-ko text-sm">진행 현황 보기 (3번 화면으로)</span>
-            <span class="text-mn text-xs opacity-90">/ Явц шалгах →</span>
-            <i data-lucide="trending-up" class="w-4 h-4 ml-1"></i>
+        <!-- Явц харах товч -->
+        <div class="pt-1">
+          <button onclick="goToScreen(3)" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3.5 px-4 rounded-xl shadow transition-all flex items-center justify-center space-x-2 active:scale-[0.99]">
+            <span class="text-sm">Хичээл сонголтын явц шалгах (3-р дэлгэц)</span>
+            <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
           </button>
         </div>
       </section>
 
 
       <!-- ============================================== -->
-      <!-- [화면 2] 전체 학과별 교육과정(교과과정) 링크 조회 (Curriculum Links Screen) -->
+      <!-- [Дэлгэц 2] 27 Мэргэжлийн сургалтын хөтөлбөр (교육과정) шалгах -->
       <!-- ============================================== -->
       <section id="screen-2" class="screen-view hidden space-y-4">
         
-        <!-- 인트로 카드 -->
-        <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm">
-          <div class="flex items-center space-x-2 mb-1">
-            <div class="p-1.5 bg-brand-100 text-brand-700 rounded-lg">
-              <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+        <!-- Танилцуулга карт -->
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-2">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+              <div class="p-1.5 bg-brand-100 text-brand-700 rounded-lg">
+                <i data-lucide="book-marked" class="w-4 h-4"></i>
+              </div>
+              <h3 class="text-sm font-bold text-slate-800">
+                <span>Гадаад оюутны 27 мэргэжлийн албан линк</span>
+              </h3>
             </div>
-            <h3 class="text-sm font-bold text-slate-800">
-              <span class="text-ko">한밭대 전체 전공별 공식 링크 조회</span>
-              <span class="text-mn block text-xs text-slate-500 font-normal">Ханбат их сургуулийн бүх мэргэжлийн албан линк</span>
-            </h3>
+            <button onclick="openImageModal('majors_table')" class="text-[10px] text-brand-700 bg-brand-50 hover:bg-brand-100 border border-brand-200 px-2 py-1 rounded-lg flex items-center transition-colors">
+              <i data-lucide="image" class="w-3 h-3 mr-1"></i>
+              <span>Элсэлтийн хүснэгт харах</span>
+            </button>
           </div>
-          <p class="text-xs text-slate-500 leading-relaxed">
-            <span class="text-ko">국립한밭대학교 39개 전체 학과 공식 홈페이지 링크입니다. 검증 완료된 100% 정상 작동 링크이며 본인 학과를 선택하면 바로 이동합니다.</span>
-            <span class="text-mn block">Ханбат их сургуулийн бүх 39 тэнхимийн албан ёсны вэб сайтуудын шууд линкүүд. 100% шалгагдсан холбоосууд тул өөрийн мэргэжлийг сонгож шалгана уу.</span>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Ханбат их сургуулийн гадаад оюутан элсүүлдэг 27 мэргэжлийн 100% шалгагдсан албан ёсны <strong>сургалтын хөтөлбөрийн самбар (교육과정 게시판)</strong> болон тэнхимийн вэб сайт руу шууд холбогдоно.
           </p>
         </div>
 
-        <!-- 단과대 빠른 필터 버튼 -->
-        <div class="bg-white p-3 rounded-2xl border border-slate-200/80 shadow-sm space-y-2">
+        <!-- Сургууль/Салбараар шүүх товчлуурууд -->
+        <div class="bg-white p-3 rounded-2xl border border-slate-200 shadow-sm space-y-2">
           <span class="text-[11px] font-bold text-slate-600 block">
-            <span class="text-ko">단과대학 빠른 필터</span> / <span class="text-mn">Салбараар шүүх</span>
+            Салбар сургуулиар шүүх (단과대학 필터):
           </span>
-          <div class="flex flex-wrap gap-1.5" id="college-filter-pills">
-            <button onclick="setCollegeFilter('all')" class="college-btn text-[11px] px-2.5 py-1 rounded-lg font-bold bg-brand-700 text-white shadow-sm transition-all" data-college="all">전체 (Бүгд 39)</button>
-            <button onclick="setCollegeFilter('정보기술대학')" class="college-btn text-[11px] px-2.5 py-1 rounded-lg font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition-all" data-college="정보기술대학">정보기술·AI (IT)</button>
-            <button onclick="setCollegeFilter('공과대학')" class="college-btn text-[11px] px-2.5 py-1 rounded-lg font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition-all" data-college="공과대학">공과대학 (Инженер)</button>
-            <button onclick="setCollegeFilter('건설환경디자인대학')" class="college-btn text-[11px] px-2.5 py-1 rounded-lg font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition-all" data-college="건설환경디자인대학">건설·디자인</button>
-            <button onclick="setCollegeFilter('경상대학')" class="college-btn text-[11px] px-2.5 py-1 rounded-lg font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition-all" data-college="경상대학">경상대학 (Бизнес)</button>
-            <button onclick="setCollegeFilter('인문사회대학')" class="college-btn text-[11px] px-2.5 py-1 rounded-lg font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition-all" data-college="인문사회대학">인문사회·기타</button>
+          <div class="flex flex-wrap gap-1.5" id="college-filters">
+            <button onclick="setCollegeFilter('all')" data-college="all" class="college-btn text-[11px] px-2.5 py-1 rounded-lg font-bold bg-brand-700 text-white shadow-sm transition-all">
+              Бүгд (27)
+            </button>
+            <button onclick="setCollegeFilter('공과대학')" data-college="공과대학" class="college-btn text-[11px] px-2.5 py-1 rounded-lg font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition-all">
+              Инженер (공과대 - 6)
+            </button>
+            <button onclick="setCollegeFilter('정보기술대학')" data-college="정보기술대학" class="college-btn text-[11px] px-2.5 py-1 rounded-lg font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition-all">
+              Мэдээллийн технологи, AI (정보기술대 - 8)
+            </button>
+            <button onclick="setCollegeFilter('건설환경디자인대학')" data-college="건설환경디자인대학" class="college-btn text-[11px] px-2.5 py-1 rounded-lg font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition-all">
+              Барилга, Архитектур (건설환경대 - 4)
+            </button>
+            <button onclick="setCollegeFilter('디자인')" data-college="디자인" class="college-btn text-[11px] px-2.5 py-1 rounded-lg font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition-all">
+              Дизайн (디자인 - 2)
+            </button>
+            <button onclick="setCollegeFilter('인문사회대학')" data-college="인문사회대학" class="college-btn text-[11px] px-2.5 py-1 rounded-lg font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition-all">
+              Хүмүүнлэг, Нийгэм (인문사회대 - 4)
+            </button>
+            <button onclick="setCollegeFilter('경상대학')" data-college="경상대학" class="college-btn text-[11px] px-2.5 py-1 rounded-lg font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition-all">
+              Бизнес, Эдийн засаг (경상대 - 3)
+            </button>
           </div>
         </div>
 
-        <!-- 전공 선택 카드 -->
-        <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm space-y-2">
-          <label class="block text-xs font-semibold text-slate-700 flex items-center justify-between">
-            <span>
-              <span class="text-ko">소속 학과(전공) 선택</span>
-              <span class="text-mn text-slate-500"> / Мэргэжил сонгох</span>
-            </span>
-            <span id="dept-count-badge" class="text-[10px] text-brand-600 font-bold bg-brand-50 px-2 py-0.5 rounded-full">39개 학과 등록</span>
+        <!-- Мэргэжил сонгох цэс (Select) -->
+        <div class="space-y-1.5">
+          <label class="text-xs font-bold text-slate-700 flex items-center justify-between">
+            <span>Өөрийн мэргэжлийг сонгоно уу (전공 선택):</span>
+            <span id="dept-count-badge" class="text-[10px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">27 мэргэжил</span>
           </label>
-          <select id="curriculum-dept-select" onchange="displayCurriculumDetail()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs font-semibold text-brand-900 focus:outline-none focus:ring-2 focus:ring-brand-500">
-            <!-- JS 동적 생성 -->
-          </select>
+          <div class="relative">
+            <select id="curriculum-dept-select" onchange="displayCurriculumDetail()" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-3 text-xs font-semibold text-slate-800 appearance-none focus:outline-none focus:ring-2 focus:ring-brand-500 shadow-sm pr-9">
+              <!-- JS-ээр динамикаар үүснэ -->
+            </select>
+            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-slate-400">
+              <i data-lucide="chevrons-up-down" class="w-4 h-4"></i>
+            </div>
+          </div>
         </div>
 
-        <!-- 선택된 학과 교육과정 링크 카드 -->
-        <div id="curriculum-detail-container" class="space-y-3">
-          <!-- JS에서 동적 렌더링 -->
-        </div>
-
-        <!-- 한밭대학교 통합 교육과정 포털 안내 카드 -->
-        <div class="bg-slate-100 p-4 rounded-2xl border border-slate-200 space-y-2.5 text-xs">
-          <div class="flex items-center space-x-2 text-slate-700">
-            <i data-lucide="file-text" class="w-4 h-4 text-brand-600"></i>
-            <h4 class="font-bold">한밭대학교 대학요람 (전체 교육과정편람 PDF)</h4>
-          </div>
-          <p class="text-slate-600 text-[11px] leading-relaxed">
-            <span class="text-ko">한밭대 전체 학과의 최신 교육과정표와 과목 해설은 국립한밭대학교 공식 대학요람(편람)에서 정식 PDF로 열람하실 수 있습니다.</span>
-            <span class="text-mn block mt-0.5">Бүх 39 тэнхимийн сургалтын бүтэн төлөвлөгөөг Ханбат их сургуулийн албан ёсны лавлах хуудаснаас PDF хэлбэрээр татан авах боломжтой.</span>
-          </p>
-          <div class="flex flex-col space-y-2 pt-1">
-            <a href="https://www.hanbat.ac.kr/prog/dataDetail/BULLETIN/view.do?pageIndex=1&pageUnit=100&detailNo=131" target="_blank" rel="noopener noreferrer" class="w-full bg-white hover:bg-slate-50 border border-slate-300 text-brand-900 font-bold py-2.5 px-3 rounded-xl flex items-center justify-center transition-all shadow-sm">
-              <i data-lucide="download" class="w-3.5 h-3.5 mr-1.5 text-brand-600"></i>
-              <span>한밭대학교 대학요람(편람) 바로가기</span>
-            </a>
-            <a href="https://www.hanbat.ac.kr/kor/sub03_01.do" target="_blank" rel="noopener noreferrer" class="w-full bg-slate-200 hover:bg-slate-300 text-slate-700 font-medium py-2 px-3 rounded-xl flex items-center justify-center transition-all text-[11px]">
-              <i data-lucide="external-link" class="w-3 h-3 mr-1 text-slate-500"></i>
-              <span>한밭대 전체 대학/대학원 공식 소개 보기</span>
-            </a>
-          </div>
+        <!-- Сонгосон мэргэжлийн дэлгэрэнгүй холбоос ба зааварчилгааны карт -->
+        <div id="curriculum-detail-container">
+          <!-- JS-ээр динамикаар үүснэ -->
         </div>
 
       </section>
 
 
       <!-- ============================================== -->
-      <!-- [화면 3] 진행 상황 모니터링 & 현황 (Progress Screen) -->
+      <!-- [Дэлгэц 3] Явцын хяналт & Төлөв (Progress Screen) -->
       <!-- ============================================== -->
       <section id="screen-3" class="screen-view hidden space-y-4">
-
-        <!-- 진행 통계 요약 카드 -->
-        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm space-y-4">
-          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        
+        <!-- Явцын карт -->
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
             <div>
-              <h3 class="text-sm font-bold text-slate-800">
-                <span class="text-ko">나의 수강신청 진행률</span>
-                <span class="text-mn block text-xs text-slate-500 font-normal">Миний сонголтын явц</span>
-              </h3>
+              <h3 class="text-sm font-bold text-slate-800">Хичээл сонголтын бэлтгэл явц</h3>
+              <p class="text-[11px] text-slate-500">Нийт 4 алхмын гүйцэтгэл</p>
             </div>
-            <span id="stat-percent-badge" class="text-base font-extrabold text-brand-600">
+            <span id="stat-percent-badge" class="text-lg font-black text-brand-700 bg-brand-50 px-3 py-1 rounded-xl border border-brand-100">
               0%
             </span>
           </div>
 
-          <!-- 프로그레스 바 -->
-          <div>
-            <div class="w-full bg-slate-100 h-3 rounded-full overflow-hidden">
-              <div id="stat-progress-bar" class="bg-brand-600 h-full rounded-full transition-all duration-500 ease-out" style="width: 0%"></div>
-            </div>
+          <!-- Прогресс бар -->
+          <div class="w-full bg-slate-100 h-3 rounded-full overflow-hidden p-0.5 border border-slate-200">
+            <div id="stat-progress-bar" class="bg-gradient-to-r from-brand-600 to-indigo-600 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
           </div>
 
-          <!-- 완료 / 남은 항목 2열 그리드 -->
-          <div class="grid grid-cols-2 gap-3 pt-1">
+          <div class="grid grid-cols-2 gap-2 pt-1">
             <div class="bg-emerald-50 border border-emerald-100 p-3 rounded-xl text-center">
-              <span class="text-[11px] font-semibold text-emerald-700 block">
-                <span class="text-ko">완료한 단계</span> / <span class="text-mn">Дууссан</span>
-              </span>
+              <span class="text-[11px] font-semibold text-emerald-700 block">Гүйцэтгэсэн алхам</span>
               <span id="stat-completed-count" class="text-2xl font-black text-emerald-600 mt-1 block">0</span>
             </div>
             <div class="bg-amber-50 border border-amber-100 p-3 rounded-xl text-center">
-              <span class="text-[11px] font-semibold text-amber-700 block">
-                <span class="text-ko">남은 항목</span> / <span class="text-mn">Үлдсэн</span>
-              </span>
+              <span class="text-[11px] font-semibold text-amber-700 block">Үлдсэн алхам</span>
               <span id="stat-remaining-count" class="text-2xl font-black text-amber-600 mt-1 block">4</span>
             </div>
           </div>
         </div>
 
-        <!-- 다음 할 일 추천 카드 (Next Action) -->
-        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm space-y-2">
+        <!-- Одоо хамгийн түрүүнд хийх ажил (Next Action) -->
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-2">
           <div class="flex items-center space-x-2 text-brand-700">
             <i data-lucide="compass" class="w-4 h-4"></i>
             <h4 class="text-xs font-bold uppercase tracking-wider">
-              <span class="text-ko">지금 가장 먼저 해야 할 일</span>
-              <span class="text-mn"> / Одоо хийх ажил</span>
+              Одоо хамгийн түрүүнд хийх ажил:
             </h4>
           </div>
           <div id="next-action-container" class="pt-1">
-            <!-- JS 동적 렌더링 -->
+            <!-- JS dynamic -->
           </div>
         </div>
 
-        <!-- 액션 버튼 -->
-        <div class="pt-2 flex flex-col space-y-2">
-          <button onclick="goToScreen(1)" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3.5 px-4 rounded-xl shadow-md transition-all flex items-center justify-center space-x-2 active:scale-[0.99]">
+        <!-- Заавар руу буцах товч -->
+        <div class="pt-1">
+          <button onclick="goToScreen(1)" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3.5 px-4 rounded-xl shadow transition-all flex items-center justify-center space-x-2 active:scale-[0.99]">
             <i data-lucide="arrow-left" class="w-4 h-4 mr-1"></i>
-            <span class="text-ko text-sm">단계별 가이드 다시 보기 (1번 화면으로)</span>
-            <span class="text-mn text-xs opacity-90">/ Алхмуудыг харах</span>
+            <span class="text-sm">Үндсэн заавар руу буцах (1-р дэлгэц)</span>
           </button>
         </div>
       </section>
 
 
       <!-- ============================================== -->
-      <!-- [화면 4] 도움말 & 필수 6대 용어 사전 (Help Screen) -->
+      <!-- [Дэлгэц 4] Чухал 6 нэр томьёоны толь бичиг (Dictionary Screen) -->
       <!-- ============================================== -->
       <section id="screen-4" class="screen-view hidden space-y-4">
         
-        <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm">
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
           <div class="flex items-center space-x-2 mb-1">
             <i data-lucide="book-open" class="w-4 h-4 text-brand-600"></i>
             <h3 class="text-sm font-bold text-slate-800">
-              <span class="text-ko">신입생 필수 6대 수강신청 용어</span>
-              <span class="text-mn block text-xs text-slate-500 font-normal">Хичээл сонголтын чухал 6 нэр томьёо</span>
+              Хичээл сонголтын чухал 6 нэр томьёо
             </h3>
           </div>
-          <p class="text-xs text-slate-500">
-            <span class="text-ko">처음 수강신청할 때 가장 헷갈리는 한국어 단어들을 몽골어로 쉽게 설명합니다.</span>
-            <span class="text-mn block">Хамгийн их эргэлздэг Солонгос үгсийг Монгол тайлбартай сураарай.</span>
+          <p class="text-xs text-slate-500 leading-relaxed">
+            Хичээл сонгоход хамгийн их тааралддаг бөгөөд эргэлздэг Солонгос нэр томьёонуудын дэлгэрэнгүй Монгол тайлбар.
           </p>
         </div>
 
-        <!-- 6개 용어 아코디언/카드 리스트 -->
+        <!-- 6 үгийн карт жагсаалт -->
         <div class="space-y-2.5" id="terms-container">
-          <!-- JS에서 6대 용어 데이터 렌더링 -->
+          <!-- JS dynamic -->
         </div>
 
-        <!-- 한밭대학교 공식 출처 링크 카드 -->
+        <!-- Сургуулийн албан ёсны эх сурвалж холбоосууд -->
         <div class="bg-slate-100 p-4 rounded-2xl border border-slate-200 space-y-3">
           <h4 class="text-xs font-bold text-slate-700 flex items-center">
-            <i data-lucide="external-link" class="w-3.5 h-3.5 mr-1.5 text-slate-500"></i>
-            <span class="text-ko">공식 안내 및 지원 센터 출처</span>
-            <span class="text-mn ml-1">/ Албан ёсны эх сурвалж</span>
+            <i data-lucide="building-2" class="w-3.5 h-3.5 mr-1.5 text-slate-500"></i>
+            <span>Ханбат их сургуулийн албан ёсны холбоосууд</span>
           </h4>
           <div class="grid grid-cols-1 gap-2 text-xs">
-            <a href="https://www.hanbat.ac.kr" target="_blank" rel="noopener noreferrer" class="p-2.5 bg-white rounded-xl border border-slate-200 flex items-center justify-between hover:border-brand-500 transition-all">
+            <a href="https://www.hanbat.ac.kr" target="_blank" rel="noopener noreferrer" class="p-3 bg-white rounded-xl border border-slate-200 flex items-center justify-between hover:border-brand-500 transition-all">
               <div>
-                <p class="font-bold text-slate-800">국립한밭대학교 대표 포털</p>
-                <p class="text-[11px] text-slate-500">www.hanbat.ac.kr</p>
+                <p class="font-bold text-slate-800">국립한밭대학교 대표 포털 (Сургуулийн нэгдсэн сайт)</p>
+                <p class="text-[11px] text-slate-500 font-mono">www.hanbat.ac.kr</p>
               </div>
-              <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+              <i data-lucide="external-link" class="w-4 h-4 text-slate-400"></i>
             </a>
-            <a href="https://my.hanbat.ac.kr" target="_blank" rel="noopener noreferrer" class="p-2.5 bg-white rounded-xl border border-slate-200 flex items-center justify-between hover:border-brand-500 transition-all">
+            <a href="https://sugang.hanbat.ac.kr/" target="_blank" rel="noopener noreferrer" class="p-3 bg-white rounded-xl border border-slate-200 flex items-center justify-between hover:border-brand-500 transition-all">
               <div>
-                <p class="font-bold text-slate-800">한밭대 통합학사시스템 (수강신청 사이트)</p>
-                <p class="text-[11px] text-slate-500">my.hanbat.ac.kr</p>
+                <p class="font-bold text-slate-800">수강신청시스템 (Хичээл сонголтын албан систем)</p>
+                <p class="text-[11px] text-slate-500 font-mono">sugang.hanbat.ac.kr</p>
               </div>
-              <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+              <i data-lucide="external-link" class="w-4 h-4 text-slate-400"></i>
             </a>
-            <a href="https://www.hanbat.ac.kr/ois/" target="_blank" rel="noopener noreferrer" class="p-2.5 bg-white rounded-xl border border-slate-200 flex items-center justify-between hover:border-brand-500 transition-all">
+            <a href="https://my.hanbat.ac.kr" target="_blank" rel="noopener noreferrer" class="p-3 bg-white rounded-xl border border-slate-200 flex items-center justify-between hover:border-brand-500 transition-all">
               <div>
-                <p class="font-bold text-slate-800">국제교류원 (외국인 유학생 지원)</p>
-                <p class="text-[11px] text-slate-500">www.hanbat.ac.kr/ois (042-821-1800)</p>
+                <p class="font-bold text-slate-800">통합학사시스템 (Оюутны хувийн нэгдсэн систем)</p>
+                <p class="text-[11px] text-slate-500 font-mono">my.hanbat.ac.kr</p>
               </div>
-              <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+              <i data-lucide="external-link" class="w-4 h-4 text-slate-400"></i>
+            </a>
+            <a href="https://www.hanbat.ac.kr/ois/" target="_blank" rel="noopener noreferrer" class="p-3 bg-white rounded-xl border border-slate-200 flex items-center justify-between hover:border-brand-500 transition-all">
+              <div>
+                <p class="font-bold text-slate-800">국제교류원 (Гадаад оюутан, олон улсын төв)</p>
+                <p class="text-[11px] text-slate-500">Утас: 042-821-1800 (www.hanbat.ac.kr/ois)</p>
+              </div>
+              <i data-lucide="external-link" class="w-4 h-4 text-slate-400"></i>
             </a>
           </div>
         </div>
+
       </section>
 
     </main>
 
-    <!-- 3. 하단 네비게이션 탭 바 (4개 화면) -->
+    <!-- 3. Доод цэс (Bottom Navigation Bar) -->
     <nav class="fixed bottom-0 w-full max-w-[440px] bg-white border-t border-slate-200 px-2 py-2 flex justify-around items-center z-40 shadow-lg">
       <button onclick="goToScreen(1)" id="tab-1" class="tab-btn flex flex-col items-center py-1 px-2 rounded-xl text-brand-600 transition-colors">
         <i data-lucide="list-checks" class="w-5 h-5 mb-0.5"></i>
-        <span class="text-[10px] font-bold">1. 가이드</span>
-        <span class="text-[8px] text-slate-400 leading-none">Заавар</span>
+        <span class="text-[10px] font-bold">Заавар</span>
+        <span class="text-[8px] text-slate-400 leading-none">가이드</span>
       </button>
       <button onclick="goToScreen(2)" id="tab-2" class="tab-btn flex flex-col items-center py-1 px-2 rounded-xl text-slate-400 transition-colors">
         <i data-lucide="graduation-cap" class="w-5 h-5 mb-0.5"></i>
-        <span class="text-[10px] font-bold">2. 교과과정</span>
-        <span class="text-[8px] text-slate-400 leading-none">Хөтөлбөр</span>
+        <span class="text-[10px] font-bold">Хөтөлбөр</span>
+        <span class="text-[8px] text-slate-400 leading-none">교과과정</span>
       </button>
       <button onclick="goToScreen(3)" id="tab-3" class="tab-btn flex flex-col items-center py-1 px-2 rounded-xl text-slate-400 transition-colors">
         <i data-lucide="pie-chart" class="w-5 h-5 mb-0.5"></i>
-        <span class="text-[10px] font-bold">3. 현황</span>
-        <span class="text-[8px] text-slate-400 leading-none">Явц</span>
+        <span class="text-[10px] font-bold">Явц</span>
+        <span class="text-[8px] text-slate-400 leading-none">현황</span>
       </button>
       <button onclick="goToScreen(4)" id="tab-4" class="tab-btn flex flex-col items-center py-1 px-2 rounded-xl text-slate-400 transition-colors">
         <i data-lucide="book-open" class="w-5 h-5 mb-0.5"></i>
-        <span class="text-[10px] font-bold">4. 사전</span>
-        <span class="text-[8px] text-slate-400 leading-none">Толь бичиг</span>
+        <span class="text-[10px] font-bold">Толь бичиг</span>
+        <span class="text-[8px] text-slate-400 leading-none">용어사전</span>
       </button>
     </nav>
 
+    <!-- 4. Интерактив Зураг харах цонх (Image Preview Modal) -->
+    <div id="image-modal" class="fixed inset-0 z-50 bg-black/80 hidden items-center justify-center p-4 backdrop-blur-sm" onclick="closeImageModal()">
+      <div class="bg-white rounded-2xl max-w-sm w-full overflow-hidden shadow-2xl space-y-3 p-3" onclick="event.stopPropagation()">
+        <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+          <h4 id="modal-image-title" class="text-xs font-bold text-slate-900">Албан зарын эх зураг</h4>
+          <button onclick="closeImageModal()" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <div class="max-h-[75vh] overflow-auto rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-center">
+          <img id="modal-image-elem" src="" alt="Notice Document" class="w-full h-auto object-contain">
+        </div>
+        <div class="pt-1">
+          <button onclick="closeImageModal()" class="w-full py-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-bold transition-colors">
+            Хаах (닫기)
+          </button>
+        </div>
+      </div>
+    </div>
+
   </div>
 
-  <!-- JavaScript 애플리케이션 로직 -->
+  <!-- JavaScript Логик -->
   <script>
     // ==========================================
-    // 1. 기초 데이터셋 정의 (한밭대학교 39개 전체 학과 공식 링크 & 6대 용어)
+    // 1. Өгөгдлийн сан (Data Definitions)
     // ==========================================
 
-    // 한밭대학교 공식 웹사이트(/kor/sub03_01.do) 기준 100% 검증된 39개 전체 학과
-    const DEPARTMENTS_CURRICULUM = [
-      // 1. 정보기술대학 & AI융합 (11개)
+    // Гадаад оюутан элсүүлдэг албан ёсны 27 мэргэжил (Зураг 1-ийн дагуу 100% шалгагдсан)
+    const DEPARTMENTS = [
+      // 1. 공과대학 (Инженер - 6)
       {
-        id: 'computer',
-        collegeKo: '정보기술대학',
-        collegeMn: 'Мэдээллийн технологи, AI',
-        nameKo: '컴퓨터공학과',
-        nameMn: 'Компьютерийн ухаан',
-        deptUrl: 'https://www.hanbat.ac.kr/computer/'
+        id: 'me',
+        collegeKo: '공과대학',
+        collegeMn: 'Инженерийн сургууль',
+        nameKo: '기계공학과',
+        nameMn: 'Механик инженер',
+        deptUrl: 'https://www.hanbat.ac.kr/me/index.do',
+        curriculumUrl: 'https://www.hanbat.ac.kr/prog/bbsArticle/BBSMSTR_000000000445/list.do'
       },
       {
-        id: 'aisw',
-        collegeKo: '정보기술대학',
-        collegeMn: 'Мэдээллийн технологи, AI',
-        nameKo: '인공지능소프트웨어학과 (AI융합)',
-        nameMn: 'Хиймэл оюун & Программ хангамж',
-        deptUrl: 'https://www.hanbat.ac.kr/aisw/'
+        id: 'ime',
+        collegeKo: '공과대학',
+        collegeMn: 'Инженерийн сургууль',
+        nameKo: '산업경영공학과',
+        nameMn: 'Үйлдвэрлэлийн менежмент, инженер',
+        deptUrl: 'https://www.hanbat.ac.kr/ime/index.do',
+        curriculumUrl: 'https://www.hanbat.ac.kr/prog/bbsArticle/BBSMSTR_000000000383/list.do'
       },
       {
-        id: 'itsystem',
-        collegeKo: '정보기술대학',
-        collegeMn: 'Мэдээллийн технологи, AI',
-        nameKo: '응용소프트웨어학과',
-        nameMn: 'Хэрэглээний программ хангамж',
-        deptUrl: 'https://www.hanbat.ac.kr/itsystem/'
+        id: 'bse',
+        collegeKo: '공과대학',
+        collegeMn: 'Инженерийн сургууль',
+        nameKo: '건축설비시스템공학과',
+        nameMn: 'Барилгын инженерийн систем',
+        deptUrl: 'https://www.hanbat.ac.kr/bse/index.do',
+        curriculumUrl: 'https://www.hanbat.ac.kr/bbs/BBSMSTR_000000000379.do'
       },
       {
-        id: 'infocomm',
-        collegeKo: '정보기술대학',
-        collegeMn: 'Мэдээллийн технологи, AI',
-        nameKo: '정보통신공학과',
-        nameMn: 'Мэдээлэл холбооны инженерчлэл',
-        deptUrl: 'https://www.hanbat.ac.kr/infocomm/'
+        id: 'advance',
+        collegeKo: '공과대학',
+        collegeMn: 'Инженерийн сургууль',
+        nameKo: '신소재공학과',
+        nameMn: 'Шинэ материалын инженер',
+        deptUrl: 'https://www.hanbat.ac.kr/advance/index.do',
+        curriculumUrl: 'https://www.hanbat.ac.kr/prog/bbsArticle/BBSMSTR_000000000410/list.do'
       },
       {
-        id: 'electrical',
-        collegeKo: '정보기술대학',
-        collegeMn: 'Мэдээллийн технологи, AI',
-        nameKo: '전기공학과',
-        nameMn: 'Цахилгааны инженерчлэл',
-        deptUrl: 'https://www.hanbat.ac.kr/electrical/'
+        id: 'creative',
+        collegeKo: '공과대학',
+        collegeMn: 'Инженерийн сургууль',
+        nameKo: '창의융합학과',
+        nameMn: 'Бүтээлч инженерчлэл',
+        deptUrl: 'https://www.hanbat.ac.kr/creative/index.do',
+        curriculumUrl: 'https://www.hanbat.ac.kr/prog/bbsArticle/BBSMSTR_000000000361/list.do'
       },
       {
-        id: 'electro',
+        id: 'chemical',
+        collegeKo: '공과대학',
+        collegeMn: 'Инженерийн сургууль',
+        nameKo: '화학생명공학과',
+        nameMn: 'Хими, биологийн инженер',
+        deptUrl: 'https://www.hanbat.ac.kr/chemical/index.do',
+        curriculumUrl: 'https://www.hanbat.ac.kr/bbs/BBSMSTR_000000000672/list.do?mno=sub03_01'
+      },
+
+      // 2. 정보기술대학 (Мэдээллийн технологи, AI - 8)
+      {
+        id: 'mobile',
         collegeKo: '정보기술대학',
         collegeMn: 'Мэдээллийн технологи, AI',
-        nameKo: '전자공학과',
-        nameMn: 'Электроник инженерчлэл',
-        deptUrl: 'https://www.hanbat.ac.kr/electro/'
+        nameKo: '모바일융합공학과',
+        nameMn: 'Мобайл инженерчлэл',
+        deptUrl: 'https://www.hanbat.ac.kr/mobile/index.do',
+        curriculumUrl: 'https://www.hanbat.ac.kr/bbs/BBSMSTR_000000001004/list.do?mno=sub03_01'
       },
       {
         id: 'scse',
@@ -520,496 +556,392 @@
         collegeMn: 'Мэдээллийн технологи, AI',
         nameKo: '반도체시스템공학과',
         nameMn: 'Хагас дамжуулагчийн систем',
-        deptUrl: 'https://www.hanbat.ac.kr/scse/'
+        deptUrl: 'https://www.hanbat.ac.kr/scse/index.do',
+        curriculumUrl: 'https://www.hanbat.ac.kr/bbs/BBSMSTR_000000001211/list.do?mno=sub03_01'
       },
       {
-        id: 'mobile',
+        id: 'aisw',
         collegeKo: '정보기술대학',
         collegeMn: 'Мэдээллийн технологи, AI',
-        nameKo: '모바일융합공학과',
-        nameMn: 'Мобайл инженерчлэл',
-        deptUrl: 'https://www.hanbat.ac.kr/mobile/'
+        nameKo: '인공지능소프트웨어학과 (AI융합)',
+        nameMn: 'Хиймэл оюун & Программ хангамж (AI Software)',
+        deptUrl: 'https://www.hanbat.ac.kr/aisw/index.do',
+        curriculumUrl: 'https://www.hanbat.ac.kr/bbs/BBSMSTR_000000001021/list.do?mno=sub03_0101',
+        note: '※ 인공지능소프트웨어학과는 세종공동캠퍼스에서 수업을 진행함 (Сэжон хамтарсан хотхонд хичээллэнэ)'
+      },
+      {
+        id: 'electrical',
+        collegeKo: '정보기술대학',
+        collegeMn: 'Мэдээллийн технологи, AI',
+        nameKo: '전기공학과',
+        nameMn: 'Цахилгааны инженерчлэл',
+        deptUrl: 'https://www.hanbat.ac.kr/electrical/index.do',
+        curriculumUrl: 'https://www.hanbat.ac.kr/prog/bbsArticle/BBSMSTR_000000000851/list.do'
+      },
+      {
+        id: 'electro',
+        collegeKo: '정보기술대학',
+        collegeMn: 'Мэдээллийн технологи, AI',
+        nameKo: '전자공학과',
+        nameMn: 'Электроник инженерчлэл',
+        deptUrl: 'https://www.hanbat.ac.kr/electro/index.do',
+        curriculumUrl: 'https://www.hanbat.ac.kr/prog/bbsArticle/BBSMSTR_000000000338/list.do'
+      },
+      {
+        id: 'infocomm',
+        collegeKo: '정보기술대학',
+        collegeMn: 'Мэдээллийн технологи, AI',
+        nameKo: '정보통신공학과',
+        nameMn: 'Мэдээлэл холбооны инженерчлэл',
+        deptUrl: 'https://www.hanbat.ac.kr/infocomm/index.do',
+        curriculumUrl: 'https://www.hanbat.ac.kr/prog/bbsArticle/BBSMSTR_000000000321/list.do'
       },
       {
         id: 'imedia',
         collegeKo: '정보기술대학',
         collegeMn: 'Мэдээллийн технологи, AI',
         nameKo: '지능미디어공학과',
-        nameMn: 'Ухаалаг медиа инженер',
-        deptUrl: 'https://www.hanbat.ac.kr/imedia/'
+        nameMn: 'Ухаалаг медиа инженерчлэл',
+        deptUrl: 'https://www.hanbat.ac.kr/imedia/index.do',
+        curriculumUrl: 'https://www.hanbat.ac.kr/prog/bbsArticle/BBSMSTR_000000001024/list.do'
       },
       {
-        id: 'bigcare',
+        id: 'computer',
         collegeKo: '정보기술대학',
         collegeMn: 'Мэдээллийн технологи, AI',
-        nameKo: '빅데이터헬스케어융합학과',
-        nameMn: 'Их өгөгдөл & Эрүүл мэнд',
-        deptUrl: 'https://www.hanbat.ac.kr/bigcare/'
-      },
-      {
-        id: 'elesys',
-        collegeKo: '정보기술대학',
-        collegeMn: 'Мэдээллийн технологи, AI',
-        nameKo: '전기시스템공학과',
-        nameMn: 'Цахилгаан системийн инженер',
-        deptUrl: 'https://www.hanbat.ac.kr/elesys/'
+        nameKo: '컴퓨터공학과',
+        nameMn: 'Компьютерийн ухаан, инженерчлэл',
+        deptUrl: 'https://www.hanbat.ac.kr/computer/index.do',
+        curriculumUrl: 'https://www.hanbat.ac.kr/prog/bbsArticle/BBSMSTR_000000000331/list.do'
       },
 
-      // 2. 공과대학 (8개)
-      {
-        id: 'me',
-        collegeKo: '공과대학',
-        collegeMn: 'Инженерийн салбар',
-        nameKo: '기계공학과',
-        nameMn: 'Механик инженер',
-        deptUrl: 'https://www.hanbat.ac.kr/me/index.do'
-      },
-      {
-        id: 'mmcs',
-        collegeKo: '공과대학',
-        collegeMn: 'Инженерийн салбар',
-        nameKo: '기계소재융합시스템공학과',
-        nameMn: 'Механик материалын систем',
-        deptUrl: 'https://www.hanbat.ac.kr/mmcs/'
-      },
-      {
-        id: 'ime',
-        collegeKo: '공과대학',
-        collegeMn: 'Инженерийн салбар',
-        nameKo: '산업경영공학과',
-        nameMn: 'Үйлдвэрлэлийн менежмент',
-        deptUrl: 'https://www.hanbat.ac.kr/ime/index.do'
-      },
-      {
-        id: 'advance',
-        collegeKo: '공과대학',
-        collegeMn: 'Инженерийн салбар',
-        nameKo: '신소재공학과',
-        nameMn: 'Шинэ материалын инженер',
-        deptUrl: 'https://www.hanbat.ac.kr/advance/index.do'
-      },
-      {
-        id: 'chemical',
-        collegeKo: '공과대학',
-        collegeMn: 'Инженерийн салбар',
-        nameKo: '화학생명공학과',
-        nameMn: 'Хими, биологийн инженер',
-        deptUrl: 'https://www.hanbat.ac.kr/chemical/index.do'
-      },
-      {
-        id: 'bse',
-        collegeKo: '공과대학',
-        collegeMn: 'Инженерийн салбар',
-        nameKo: '건축설비시스템공학과',
-        nameMn: 'Барилгын инженерийн систем',
-        deptUrl: 'https://www.hanbat.ac.kr/bse/index.do'
-      },
-      {
-        id: 'creative',
-        collegeKo: '공과대학',
-        collegeMn: 'Инженерийн салбар',
-        nameKo: '창의융합학과',
-        nameMn: 'Бүтээлч инженерчлэл',
-        deptUrl: 'https://www.hanbat.ac.kr/creative/index.do'
-      },
-      {
-        id: 'asdc',
-        collegeKo: '공과대학',
-        collegeMn: 'Инженерийн салбар',
-        nameKo: '우주국방첨단융합학과',
-        nameMn: 'Сансар ба Батлан хамгаалах',
-        deptUrl: 'https://www.hanbat.ac.kr/asdc/index.do'
-      },
-
-      // 3. 건설환경디자인대학 (7개)
+      // 3. 건설환경디자인대학 (Барилга, Архитектур - 4)
       {
         id: 'cien',
         collegeKo: '건설환경디자인대학',
-        collegeMn: 'Барилга, Дизайн',
+        collegeMn: 'Барилга, Архитектур',
         nameKo: '건설환경공학과',
-        nameMn: 'Барилга, хүрээлэн буй орчин',
-        deptUrl: 'https://www.hanbat.ac.kr/cien/'
+        nameMn: 'Барилга, хүрээлэн буй орчны инженер',
+        deptUrl: 'https://www.hanbat.ac.kr/cien/index.do',
+        curriculumUrl: 'https://www.hanbat.ac.kr/prog/bbsArticle/BBSMSTR_000000000309/list.do'
       },
       {
         id: 'archi',
         collegeKo: '건설환경디자인대학',
-        collegeMn: 'Барилга, Дизайн',
+        collegeMn: 'Барилга, Архитектур',
         nameKo: '건축공학과',
-        nameMn: 'Барилгын инженер',
-        deptUrl: 'https://www.hanbat.ac.kr/archi/'
+        nameMn: 'Барилгын инженерийн тэнхим',
+        deptUrl: 'https://www.hanbat.ac.kr/archi/index.do',
+        curriculumUrl: 'https://www.hanbat.ac.kr/prog/bbsArticle/BBSMSTR_000000000635/list.do'
       },
       {
         id: 'arch',
         collegeKo: '건설환경디자인대학',
-        collegeMn: 'Барилга, Дизайн',
+        collegeMn: 'Барилга, Архитектур',
         nameKo: '건축학과 (5년제)',
-        nameMn: 'Архитектур (5 жил)',
-        deptUrl: 'https://www.hanbat.ac.kr/arch/'
+        nameMn: 'Архитектур (5 жилийн мэргэжил)',
+        deptUrl: 'https://www.hanbat.ac.kr/arch/index.do',
+        curriculumUrl: 'https://www.hanbat.ac.kr/bbs/BBSMSTR_000000000686.do'
       },
       {
         id: 'urban',
         collegeKo: '건설환경디자인대학',
-        collegeMn: 'Барилга, Дизайн',
+        collegeMn: 'Барилга, Архитектур',
         nameKo: '도시공학과',
         nameMn: 'Хот төлөвлөлтийн инженер',
-        deptUrl: 'https://www.hanbat.ac.kr/urban/'
+        deptUrl: 'https://www.hanbat.ac.kr/urban/index.do',
+        curriculumUrl: 'https://www.hanbat.ac.kr/prog/bbsArticle/BBSMSTR_000000000301/list.do'
+      },
+
+      // 4. 디자인 (Дизайн - 2)
+      {
+        id: 'idesign',
+        collegeKo: '디자인',
+        collegeMn: 'Дизайн',
+        nameKo: '산업디자인학과',
+        nameMn: 'Үйлдвэрлэлийн дизайн',
+        deptUrl: 'https://www.hanbat.ac.kr/idesign/index.do',
+        curriculumUrl: 'https://www.hanbat.ac.kr/prog/bbsArticle/BBSMSTR_000000000632/list.do'
       },
       {
         id: 'vdesign',
-        collegeKo: '건설환경디자인대학',
-        collegeMn: 'Барилга, Дизайн',
+        collegeKo: '디자인',
+        collegeMn: 'Дизайн',
         nameKo: '시각·영상디자인학과',
         nameMn: 'Визуал & Видео дизайн',
-        deptUrl: 'https://www.hanbat.ac.kr/vdesign/'
-      },
-      {
-        id: 'idesign',
-        collegeKo: '건설환경디자인대학',
-        collegeMn: 'Барилга, Дизайн',
-        nameKo: '산업디자인학과',
-        nameMn: 'Үйлдвэрлэлийн дизайн',
-        deptUrl: 'https://www.hanbat.ac.kr/idesign/'
-      },
-      {
-        id: 'cdesign',
-        collegeKo: '건설환경디자인대학',
-        collegeMn: 'Барилга, Дизайн',
-        nameKo: '생활디자인학과',
-        nameMn: 'Ахуйн дизайн',
-        deptUrl: 'https://www.hanbat.ac.kr/cdesign/'
+        deptUrl: 'https://www.hanbat.ac.kr/vdesign/index.do',
+        curriculumUrl: 'https://www.hanbat.ac.kr/prog/bbsArticle/BBSMSTR_000000000279/list.do'
       },
 
-      // 4. 경상대학 (6개)
-      {
-        id: 'bna',
-        collegeKo: '경상대학',
-        collegeMn: 'Бизнес, эдийн засаг',
-        nameKo: '경영회계학과 (경영학)',
-        nameMn: 'Бизнесийн удирдлага',
-        deptUrl: 'https://www.hanbat.ac.kr/bna/'
-      },
-      {
-        id: 'economics',
-        collegeKo: '경상대학',
-        collegeMn: 'Бизнес, эдийн засаг',
-        nameKo: '경제학과',
-        nameMn: 'Эдийн засгийн тэнхим',
-        deptUrl: 'https://www.hanbat.ac.kr/economics/'
-      },
-      {
-        id: 'biz',
-        collegeKo: '경상대학',
-        collegeMn: 'Бизнес, эдийн засаг',
-        nameKo: '융합경영학과',
-        nameMn: 'Хөрөнгө оруулалт, менежмент',
-        deptUrl: 'https://www.hanbat.ac.kr/biz/'
-      },
-      {
-        id: 'acct',
-        collegeKo: '경상대학',
-        collegeMn: 'Бизнес, эдийн засаг',
-        nameKo: '회계세무학과',
-        nameMn: 'Нягтлан бодох, татвар',
-        deptUrl: 'https://www.hanbat.ac.kr/acct/'
-      },
-      {
-        id: 'atr',
-        collegeKo: '경상대학',
-        collegeMn: 'Бизнес, эдийн засаг',
-        nameKo: '회계세무부동산학과',
-        nameMn: 'Нягтлан, үл хөдлөх хөрөнгө',
-        deptUrl: 'https://www.hanbat.ac.kr/atr/'
-      },
-      {
-        id: 'sebm',
-        collegeKo: '경상대학',
-        collegeMn: 'Бизнес, эдийн засаг',
-        nameKo: '창업경영학과',
-        nameMn: 'Стартап, бизнесийн удирдлага',
-        deptUrl: 'https://www.hanbat.ac.kr/sebm/'
-      },
-
-      // 5. 인문사회대학, 스포츠 & 자율 (7개)
+      // 5. 인문사회대학 (Хүмүүнлэг, Нийгэм - 4)
       {
         id: 'public',
         collegeKo: '인문사회대학',
-        collegeMn: 'Хүмүүнлэг, нийгэм',
+        collegeMn: 'Хүмүүнлэг, Нийгэм',
         nameKo: '공공행정학과',
-        nameMn: 'Төрийн захиргааны тэнхим',
-        deptUrl: 'https://www.hanbat.ac.kr/public/'
+        nameMn: 'Төрийн захиргаа, нийтийн удирдлага',
+        deptUrl: 'https://www.hanbat.ac.kr/public/index.do',
+        curriculumUrl: 'https://www.hanbat.ac.kr/prog/bbsArticle/BBSMSTR_000000000233/list.do'
       },
       {
         id: 'english',
         collegeKo: '인문사회대학',
-        collegeMn: 'Хүмүүнлэг, нийгэм',
+        collegeMn: 'Хүмүүнлэг, Нийгэм',
         nameKo: '영어영문학과',
         nameMn: 'Англи хэл, уран зохиол',
-        deptUrl: 'https://www.hanbat.ac.kr/english/'
+        deptUrl: 'https://www.hanbat.ac.kr/english/index.do',
+        curriculumUrl: 'https://www.hanbat.ac.kr/prog/bbsArticle/BBSMSTR_000000000611/list.do'
       },
       {
         id: 'japanese',
         collegeKo: '인문사회대학',
-        collegeMn: 'Хүмүүнлэг, нийгэм',
+        collegeMn: 'Хүмүүнлэг, Нийгэм',
         nameKo: '일본어과',
         nameMn: 'Япон хэлний тэнхим',
-        deptUrl: 'https://www.hanbat.ac.kr/japanese/'
+        deptUrl: 'https://www.hanbat.ac.kr/japanese/index.do',
+        curriculumUrl: 'https://www.hanbat.ac.kr/prog/bbsArticle/BBSMSTR_000000000250/list.do'
       },
       {
         id: 'chinese',
         collegeKo: '인문사회대학',
-        collegeMn: 'Хүмүүнлэг, нийгэм',
+        collegeMn: 'Хүмүүнлэг, Нийгэм',
         nameKo: '중국어과',
         nameMn: 'Хятад хэлний тэнхим',
-        deptUrl: 'https://www.hanbat.ac.kr/chinese/'
+        deptUrl: 'https://www.hanbat.ac.kr/chinese/index.do',
+        curriculumUrl: 'https://www.hanbat.ac.kr/prog/bbsArticle/BBSMSTR_000000000259/list.do'
+      },
+
+      // 6. 경상대학 (Бизнес, Эдийн засаг - 3)
+      {
+        id: 'economics',
+        collegeKo: '경상대학',
+        collegeMn: 'Бизнес, Эдийн засаг',
+        nameKo: '경제학과',
+        nameMn: 'Эдийн засгийн тэнхим',
+        deptUrl: 'https://www.hanbat.ac.kr/economics/index.do',
+        curriculumUrl: 'https://www.hanbat.ac.kr/prog/bbsArticle/BBSMSTR_000000000211/list.do'
       },
       {
-        id: 'sports',
-        collegeKo: '인문사회대학',
-        collegeMn: 'Хүмүүнлэг, нийгэм',
-        nameKo: '스포츠건강과학과',
-        nameMn: 'Спорт, эрүүл мэндийн ухаан',
-        deptUrl: 'https://www.hanbat.ac.kr/sports/'
+        id: 'biz',
+        collegeKo: '경상대학',
+        collegeMn: 'Бизнес, Эдийн засаг',
+        nameKo: '융합경영학과',
+        nameMn: 'Хөрөнгө оруулалт, менежмент',
+        deptUrl: 'https://www.hanbat.ac.kr/biz/index.do',
+        curriculumUrl: 'https://www.hanbat.ac.kr/prog/bbsArticle/BBSMSTR_000000000943/list.do'
       },
       {
-        id: 'undec',
-        collegeKo: '인문사회대학',
-        collegeMn: 'Чөлөөт сонголтын салбар',
-        nameKo: '자율전공학부',
-        nameMn: 'Чөлөөт сонголтын салбар',
-        deptUrl: 'https://www.hanbat.ac.kr/undec/'
-      },
-      {
-        id: 'inst',
-        collegeKo: '인문사회대학',
-        collegeMn: 'Олон улсын хөтөлбөр',
-        nameKo: '국제학부 (글로벌 융합)',
-        nameMn: 'Олон улсын салбар',
-        deptUrl: 'https://www.hanbat.ac.kr/inst/'
+        id: 'acct',
+        collegeKo: '경상대학',
+        collegeMn: 'Бизнес, Эдийн засаг',
+        nameKo: '회계세무학과',
+        nameMn: 'Нягтлан бодох бүртгэл, татвар',
+        deptUrl: 'https://www.hanbat.ac.kr/acct/index.do',
+        curriculumUrl: 'https://www.hanbat.ac.kr/bbs/BBSMSTR_000000000952/list.do'
       }
     ];
 
-    // 필수 6대 용어집
-    const CORE_TERMS = [
-      {
-        termKo: '장바구니 (예비수강신청)',
-        termMn: 'Сагс (Урьдчилан сонгох)',
-        descKo: '본 수강신청 전에 듣고 싶은 강의를 미리 장바구니에 담아두어 정식 신청일에 클릭 한 번으로 빠르게 신청할 수 있는 필수 예비 제도입니다.',
-        descMn: 'Албан ёсны бүртгэлээс өмнө сонирхсон хичээлээ сагсанд урьдчилан хийж хадгалах боломж юм. Бүртгэлийн өдөр 1 товшилтоор хурдан бүртгүүлэхэд тусална.',
-        tag: '핵심 준비'
-      },
-      {
-        termKo: '학점',
-        termMn: 'Кредит / Цаг',
-        descKo: '과목을 이수했을 때 인정받는 수업의 양입니다. 신입생은 한 학기에 통상 15~19학점을 신청하며, 졸업을 위해 총 130~140학점이 필요합니다.',
-        descMn: 'Тухайн хичээлийг амжилттай судалж дуусгасны дараа авах оноо юм. 1-р курсийн оюутнууд нэг улиралд 15~19 кредит сонгодог ба төгсөхөд нийт 130~140 кредит шаардлагатай.',
-        tag: '수업 단위'
-      },
-      {
-        termKo: '전공필수 / 전공선택',
-        termMn: 'Мэргэжлийн заавал / сонгон',
-        descKo: '전공필수(전필)는 졸업을 위해 반드시 합격해야 하는 전공 기초 과목입니다. 전공선택(전선)은 본인의 관심 진로에 맞춰 골라 들을 수 있습니다.',
-        descMn: 'Мэргэжлийн заавал (전필) нь төгсөхийн тулд заавал суралцах ёстой хичээлүүд юм. Мэргэжлийн сонгон (전선) нь өөрийн сонирхолд нийцүүлэн сонгох боломжтой хичээл юм.',
-        tag: '이수구분'
-      },
-      {
-        termKo: '교양필수 / 교양선택',
-        termMn: 'Ерөнхий заавал / сонгон',
-        descKo: '전공과 관계없이 모든 학생이 교양을 위해 듣는 과목입니다. 1학년 때는 대학 글쓰기, 실용영어, 컴퓨팅적 사고 등 교양필수 과목을 먼저 확인하세요.',
-        descMn: 'Мэргэжлээс үл хамааран бүх оюутан судлах ерөнхий эрдмийн хичээлүүд юм. 1-р дамжаанд Академик бичлэг, Англи хэл зэрэг заавал хичээлийг эхэлж шалгана уу.',
-        tag: '기초 소양'
-      },
-      {
-        termKo: '이수구분',
-        termMn: 'Хичээлийн ангилал',
-        descKo: '수강하려는 과목이 전필, 전선, 교필, 교선, 일반선택 중 어떤 성격인지 나누는 구분 항목입니다. 졸업 필수 요건을 채우려면 이수구분을 꼭 확인해야 합니다.',
-        descMn: 'Тухайн хичээл нь мэргэжлийн заавал, сонгон, эсвэл ерөнхий эрдмийн аль төрөлд хамаарахыг тодорхойлсон ангилал юм. Төгсөлтийн шаардлагыг хангахын тулд сайтар шалгах хэрэгтэй.',
-        tag: '과목 구분'
-      },
-      {
-        termKo: '수강정정',
-        termMn: 'Хичээл засах / солих хугацаа',
-        descKo: '개강 첫 주에 신청했던 과목을 취소하거나 비어 있는 다른 과목을 추가로 신청할 수 있는 최종 변경 기회 기간입니다.',
-        descMn: 'Хичээлийн эхний долоо хоногт өмнө нь сонгосон хичээлээ цуцлах эсвэл сул суудалтай өөр хичээл нэмж сонгох эцсийн боломжит хугацаа юм.',
-        tag: '마지막 기회'
-      }
-    ];
-
-    // 표준 신입생 수강신청 4단계 절차
+    // Хичээл сонголтын үндсэн 4 алхам
     const DEFAULT_STEPS = [
       {
         id: 1,
-        titleKo: '1단계: 학사일정 및 수강편람(개설강좌) 확인',
         titleMn: '1-р алхам: Хичээлийн хуваарь болон гарын авлага шалгах',
-        descKo: '한밭대 홈페이지와 학사 공지사항에서 이번 학기 개설된 과목 목록과 시간표를 확인하고 전공필수 과목을 체크하세요.',
-        descMn: 'Ханбат их сургуулийн зар болон тэнхимийн хуудаснаас нээгдсэн хичээлүүд, заавал судлах хичээлүүдийг шалгана уу.',
+        titleKo: '학사일정 및 수강편람(개설강좌) 확인',
+        descMn: 'Сургуулийн албан сайт болон өөрийн тэнхимийн зарын самбараас энэ улиралд нээгдэх хичээлүүдийн жагсаалт (개설강좌), цагийн хуваарь болон заавал судлах хичээлүүдээ (전공필수) нарийвчлан шалгана.',
         completed: false,
         keyTerms: ['수강편람', '개설강좌', '전공필수']
       },
       {
         id: 2,
-        titleKo: '2단계: 수강희망과목(장바구니) 담기',
-        titleMn: '2-р алхам: Хичээлээ сагсанд хийх (Урьдчилан сонголт)',
-        descKo: '통합학사시스템(my.hanbat.ac.kr)에 접속하여 원하는 강의를 장바구니에 미리 담아 정식 신청 시간을 단축하세요.',
-        descMn: 'my.hanbat.ac.kr системд нэвтрэн сонирхсон хичээлүүдээ урьдчилан сагсанд хийж хадгална уу.',
+        titleMn: '2-р алхам: Сонирхсон хичээлүүдээ сагсанд урьдчилан хийх',
+        titleKo: '수강희망과목(장바구니) 담기',
+        descMn: 'Хичээл сонголтын албан системд (sugang.hanbat.ac.kr) нэвтрэн, судлахыг хүсэж буй хичээлүүдээ урьдчилан Сагсанд (장바구니) хадгална. Ингэснээр албан өдөр 1 товшилтоор хурдан бүртгүүлэх боломжтой болно.',
         completed: false,
         keyTerms: ['장바구니', '학점']
       },
       {
         id: 3,
-        titleKo: '3단계: 신입생 본 수강신청 실시',
-        titleMn: '3-р алхам: Шинэ оюутны үндсэн хичээл сонголт хийх',
-        descKo: '정해진 수강신청 시작 시간에 장바구니 목록에서 [신청] 버튼을 눌러 성공적으로 확정짓습니다.',
-        descMn: 'Товлосон цагт сагсан дахь хичээлүүдийнхээ [Бүртгүүлэх] товчийг даран амжилттай баталгаажуулна уу.',
+        titleMn: '3-р алхам: Хичээл сонголтын өдөр албан бүртгэлээ хийх',
+        titleKo: '정규 수강신청 실시 및 확정',
+        descMn: 'Хичээл сонголт эхлэх цагт системд түргэн нэвтэрч, урьдчилан сагсалсан хичээлүүдийнхээ [신청] (Сонгох) товчийг даран суудлаа баталгаажуулна.',
         completed: false,
         keyTerms: ['수강신청', '이수구분']
       },
       {
         id: 4,
-        titleKo: '4단계: 신청 내역 확인 및 수강정정 기간 대비',
-        titleMn: '4-р алхам: Сонголтоо шалгах ба засах хугацаанд бэлтгэх',
-        descKo: '신청된 총 학점을 확인하고 변경이나 추가가 필요한 과목은 개강 첫 주 수강정정 기간을 이용하세요.',
-        descMn: 'Нийт авсан кредитээ шалган, өөрчлөх шаардлагатай бол хичээл эхлэх эхний долоо хоногийн засах хугацааг ашиглана уу.',
+        titleMn: '4-р алхам: Бүртгэлээ шалгах ба хичээл засах хугацааг анхаарах',
+        titleKo: '신청내역 최종 확인 및 수강정정 대비',
+        descMn: 'Нэгдсэн системээс өөрийн сонгосон хичээлүүд амжилттай бүртгэгдсэн эсэхийг эцсийн байдлаар шалгаж, шаардлагатай бол хичээл эхлэх эхний 7 хоног дахь Хичээл засах (수강정정) хугацааг ашиглан хичээлээ солино.',
         completed: false,
-        keyTerms: ['수강정정', '학점']
+        keyTerms: ['수강정정', '통합학사시스템']
+      }
+    ];
+
+    // Чухал 6 нэр томьёо
+    const CORE_TERMS = [
+      {
+        termKo: '장바구니 (예비수강신청)',
+        termMn: 'Сагс (Урьдчилан сонгох)',
+        descMn: 'Албан ёсны хичээл сонголт эхлэхээс өмнө сонирхсон хичээлүүдээ сагсанд урьдчилан хийж хадгалах боломж юм. Бүртгэлийн өдөр 1 товшилтоор өрсөж хурдан бүртгүүлэхэд хамгийн чухал бэлтгэл болдог.',
+        tag: 'Гол бэлтгэл'
+      },
+      {
+        termKo: '학점',
+        termMn: 'Кредит / Цаг',
+        descMn: 'Тухайн хичээлийг амжилттай судалж дуусгасны дараа авах үнэлгээний нэгж юм. 1-р дамжааны оюутнууд нэг улиралд ихэвчлэн 15~19 кредит сонгодог ба сургуулиа төгсөхөд нийт 130~140 кредит шаардлагатай байдаг.',
+        tag: 'Хичээлийн нэгж'
+      },
+      {
+        termKo: '전공필수 / 전공선택',
+        termMn: 'Мэргэжлийн заавал (전필) / сонгон (전선)',
+        descMn: 'Мэргэжлийн заавал (전필) нь сургуулиа төгсөхийн тулд заавал судалж тэнцэх ёстой суурь хичээлүүд юм. Мэргэжлийн сонгон (전선) нь өөрийн сонирхол, чиглэлд тохируулан олон хичээлээс сонгож судлах хичээлүүд юм.',
+        tag: 'Мэргэжлийн хичээл'
+      },
+      {
+        termKo: '교양필수 / 교양선택',
+        termMn: 'Ерөнхий заавал (교필) / сонгон (교선)',
+        descMn: 'Мэргэжлээс үл хамааран бүх оюутан судлах ерөнхий эрдмийн хичээлүүд юм. 1-р дамжаанд Их сургуулийн академик бичлэг (대학 글쓰기), Англи хэл (실용영어), Компьютер сэтгэлгээ зэрэг заавал хичээлүүдийг эхэлж шалгадаг.',
+        tag: 'Ерөнхий эрдэм'
+      },
+      {
+        termKo: '이수구분',
+        termMn: 'Хичээлийн ангилал',
+        descMn: 'Тухайн хичээл нь мэргэжлийн заавал (전필), мэргэжлийн сонгон (전선), ерөнхий заавал (교필), ерөнхий сонгон (교선) эсвэл чөлөөт сонгон хичээлийн аль ангилалд багтаж байгааг заасан үзүүлэлт юм. Төгсөлтийн шаардлагыг хангахын тулд сайтар шалгах шаардлагатай.',
+        tag: 'Ангилал'
+      },
+      {
+        termKo: '수강정정',
+        termMn: 'Хичээл засах / солих хугацаа',
+        descMn: 'Хичээл эхэлсний дараа эхний 1 дэх долоо хоногт өмнө нь сонгосон хичээлээ цуцлах эсвэл сул суудалтай өөр хичээл рүү солих, нэмж бүртгүүлэх боломжийг олгодог эцсийн хугацаа юм.',
+        tag: 'Эцсийн боломж'
       }
     ];
 
     // ==========================================
-    // 2. 앱 전역 상태 (State) 및 로컬스토리지 연동
+    // 2. Аппликейшны төлөв хадгалалт (State)
     // ==========================================
+    const STORAGE_KEY = 'monsu_app_state_v7';
+
     let state = {
       currentScreen: 1,
-      languageMode: 'both', // 'both' | 'mn' | 'ko'
-      selectedDeptId: 'computer', // 교과과정 화면 기본 선택 학과
       selectedCollegeFilter: 'all',
+      selectedDeptId: 'biz', // Default: 융합경영학과
       steps: JSON.parse(JSON.stringify(DEFAULT_STEPS))
     };
 
-    // 로컬스토리지 복구
     function loadState() {
-      const saved = localStorage.getItem('monsu_app_state_v5');
-      if (saved) {
-        try {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
           const parsed = JSON.parse(saved);
-          if (parsed.steps && parsed.steps.length === 4) {
+          if (parsed.steps && Array.isArray(parsed.steps) && parsed.steps.length === 4) {
             state.steps = parsed.steps;
           }
-          if (parsed.languageMode) {
-            state.languageMode = parsed.languageMode;
-          }
-          if (parsed.currentScreen) {
-            state.currentScreen = parsed.currentScreen;
-          }
-          if (parsed.selectedDeptId) {
+          if (parsed.selectedDeptId && DEPARTMENTS.some(d => d.id === parsed.selectedDeptId)) {
             state.selectedDeptId = parsed.selectedDeptId;
           }
-        } catch (e) {
-          console.error("저장소 로드 에러", e);
+          if (parsed.selectedCollegeFilter) {
+            state.selectedCollegeFilter = parsed.selectedCollegeFilter;
+          }
         }
+      } catch (e) {
+        console.error('State load error:', e);
       }
     }
 
     function saveState() {
-      localStorage.setItem('monsu_app_state_v5', JSON.stringify({
-        currentScreen: state.currentScreen,
-        languageMode: state.languageMode,
-        selectedDeptId: state.selectedDeptId,
-        steps: state.steps
-      }));
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.error('State save error:', e);
+      }
+    }
+
+    function resetAllData() {
+      if (confirm('Бүх тэмдэглэгээ болон явцыг шинэчлэх үү?\n(수강신청 체크리스트 진행 상황을 초기화하시겠습니까?)')) {
+        state.steps = JSON.parse(JSON.stringify(DEFAULT_STEPS));
+        state.selectedCollegeFilter = 'all';
+        state.selectedDeptId = 'biz';
+        saveState();
+        renderAll();
+        goToScreen(1);
+      }
     }
 
     // ==========================================
-    // 3. 네비게이션 및 화면 전환 함수
+    // 3. Дэлгэц хооронд шилжих (Navigation)
     // ==========================================
     function goToScreen(screenNumber) {
       state.currentScreen = screenNumber;
       
-      // 모든 화면 숨김
-      document.querySelectorAll('.screen-view').forEach(el => el.classList.add('hidden'));
-      const target = document.getElementById(`screen-${screenNumber}`);
-      if (target) target.classList.remove('hidden');
+      // Бүх дэлгэцийг нуух
+      document.querySelectorAll('.screen-view').forEach(s => s.classList.add('hidden'));
+      
+      // Сонгогдсон дэлгэцийг харуулах
+      const activeScreen = document.getElementById(`screen-${screenNumber}`);
+      if (activeScreen) {
+        activeScreen.classList.remove('hidden');
+      }
 
-      // 하단 탭 스타일 갱신
+      // Доод цэсний идэвхтэй төлөв засах
       for (let i = 1; i <= 4; i++) {
-        const tab = document.getElementById(`tab-${i}`);
-        if (!tab) continue;
-        if (i === screenNumber) {
-          tab.classList.remove('text-slate-400');
-          tab.classList.add('text-brand-600');
-        } else {
-          tab.classList.remove('text-brand-600');
-          tab.classList.add('text-slate-400');
+        const tabBtn = document.getElementById(`tab-${i}`);
+        if (tabBtn) {
+          if (i === screenNumber) {
+            tabBtn.className = "tab-btn flex flex-col items-center py-1 px-2 rounded-xl text-brand-600 transition-colors";
+          } else {
+            tabBtn.className = "tab-btn flex flex-col items-center py-1 px-2 rounded-xl text-slate-400 transition-colors";
+          }
         }
       }
 
-      // 화면별 갱신 작업 실행
+      // Дээш гүйлгэх
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      // Тухайн дэлгэцийн тусгай рендер
       if (screenNumber === 1) renderGuideScreen();
       if (screenNumber === 2) renderCurriculumScreen();
       if (screenNumber === 3) renderProgressScreen();
       if (screenNumber === 4) renderTermsScreen();
 
-      // 상단 스크롤 초기화
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      saveState();
       lucide.createIcons();
     }
 
-    // 언어 모드 변경
-    function setLanguageMode(mode) {
-      state.languageMode = mode;
-      document.body.classList.remove('lang-ko', 'lang-mn');
-      
-      const btnBoth = document.getElementById('btn-lang-both');
-      const btnMn = document.getElementById('btn-lang-mn');
-      const btnKo = document.getElementById('btn-lang-ko');
-
-      [btnBoth, btnMn, btnKo].forEach(btn => {
-        if (btn) btn.className = "flex-1 py-1 rounded-md text-center transition-all hover:text-slate-900";
-      });
-
-      if (mode === 'ko') {
-        document.body.classList.add('lang-ko');
-        if (btnKo) btnKo.className = "flex-1 py-1 rounded-md text-center transition-all bg-white text-brand-900 shadow-sm font-bold";
-      } else if (mode === 'mn') {
-        document.body.classList.add('lang-mn');
-        if (btnMn) btnMn.className = "flex-1 py-1 rounded-md text-center transition-all bg-white text-brand-900 shadow-sm font-bold";
-      } else {
-        if (btnBoth) btnBoth.className = "flex-1 py-1 rounded-md text-center transition-all bg-white text-brand-900 shadow-sm font-bold";
-      }
-      saveState();
-    }
-
     // ==========================================
-    // 4. 화면별 렌더링 및 비즈니스 로직
+    // 4. [Дэлгэц 1] Заавар & 4 алхам рендер
     // ==========================================
-
-    // [화면 1] 가이드 & 체크리스트 렌더링
     function renderGuideScreen() {
       const container = document.getElementById('steps-container');
+      if (!container) return;
+
       container.innerHTML = '';
 
       state.steps.forEach(step => {
         const card = document.createElement('div');
-        
         card.className = `p-4 rounded-2xl border transition-all ${
           step.completed 
-            ? 'bg-slate-50 border-slate-200 opacity-80' 
-            : 'bg-white border-slate-200/90 shadow-sm hover:border-brand-300'
+            ? 'bg-emerald-50/70 border-emerald-200' 
+            : 'bg-white border-slate-200/90 shadow-sm'
         }`;
 
         card.innerHTML = `
           <div class="flex items-start justify-between">
             <div class="flex-1 pr-3">
-              <h4 class="text-sm font-bold ${step.completed ? 'line-through text-slate-400' : 'text-slate-900'}">
-                <span class="text-ko">${step.titleKo}</span>
-                <span class="text-mn block text-xs font-medium text-slate-600 mt-0.5">${step.titleMn}</span>
+              <div class="flex items-center space-x-1.5 mb-1">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                  step.completed ? 'bg-emerald-200 text-emerald-800' : 'bg-brand-100 text-brand-800'
+                }">
+                  ${step.titleKo}
+                </span>
+              </div>
+              <h4 class="text-xs font-bold leading-snug ${step.completed ? 'line-through text-slate-400' : 'text-slate-900'}">
+                ${step.titleMn}
               </h4>
-              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-                <span class="text-ko">${step.descKo}</span>
-                <span class="text-mn block text-[11px] text-slate-500 mt-0.5">${step.descMn}</span>
+              <p class="text-[11px] text-slate-600 mt-1.5 leading-relaxed">
+                ${step.descMn}
               </p>
 
-              <!-- 연관 용어 태그 -->
+              <!-- Түлхүүр үгсийн пайз (Толь бичиг рүү шууд шилжих) -->
               <div class="flex flex-wrap gap-1 mt-2.5">
                 ${step.keyTerms.map(term => `
                   <button onclick="goToTermsWithKeyword('${term}')" class="text-[10px] bg-slate-100 hover:bg-brand-100 text-slate-600 hover:text-brand-800 px-2 py-0.5 rounded-md transition-all font-medium flex items-center">
@@ -1019,12 +951,12 @@
               </div>
             </div>
 
-            <!-- 완료 체크 버튼 -->
+            <!-- Тэмдэглэх товчлуур -->
             <button onclick="toggleStep(${step.id})" class="mt-1 flex-shrink-0 w-8 h-8 rounded-xl border flex items-center justify-center transition-all ${
               step.completed 
                 ? 'bg-emerald-500 border-emerald-500 text-white shadow-sm' 
                 : 'border-slate-300 text-slate-300 hover:border-brand-500 hover:text-brand-500'
-            }">
+            }" title="Хийсэн гэж тэмдэглэх">
               <i data-lucide="check" class="w-5 h-5 stroke-[2.5]"></i>
             </button>
           </div>
@@ -1032,13 +964,11 @@
         container.appendChild(card);
       });
 
-      // 진행 뱃지 업데이트
       const completedCount = state.steps.filter(s => s.completed).length;
-      document.getElementById('guide-progress-pill').textContent = `${completedCount}/${state.steps.length} 완료`;
+      document.getElementById('guide-progress-pill').textContent = `${completedCount}/${state.steps.length} хийсэн`;
       lucide.createIcons();
     }
 
-    // 단계 완료 토글
     function toggleStep(id) {
       const step = state.steps.find(s => s.id === id);
       if (step) {
@@ -1048,11 +978,12 @@
       }
     }
 
-    // [화면 2] 학과별 교과과정 링크 조회 렌더링
+    // ==========================================
+    // 5. [Дэлгэц 2] 27 Мэргэжлийн хөтөлбөр рендер
+    // ==========================================
     function setCollegeFilter(college) {
       state.selectedCollegeFilter = college;
       
-      // 필터 버튼 스타일 업데이트
       document.querySelectorAll('.college-btn').forEach(btn => {
         if (btn.getAttribute('data-college') === college) {
           btn.className = "college-btn text-[11px] px-2.5 py-1 rounded-lg font-bold bg-brand-700 text-white shadow-sm transition-all";
@@ -1070,19 +1001,20 @@
 
       const filter = state.selectedCollegeFilter || 'all';
       const filteredDepts = filter === 'all' 
-        ? DEPARTMENTS_CURRICULUM 
-        : DEPARTMENTS_CURRICULUM.filter(d => d.collegeKo === filter);
+        ? DEPARTMENTS 
+        : DEPARTMENTS.filter(d => d.collegeKo === filter);
 
-      document.getElementById('dept-count-badge').textContent = `${filteredDepts.length}개 학과 등록`;
+      document.getElementById('dept-count-badge').textContent = `${filteredDepts.length} мэргэжил`;
 
       deptSelect.innerHTML = '';
       
       const colleges = [
-        '정보기술대학',
         '공과대학',
+        '정보기술대학',
         '건설환경디자인대학',
-        '경상대학',
-        '인문사회대학'
+        '디자인',
+        '인문사회대학',
+        '경상대학'
       ];
 
       colleges.forEach(college => {
@@ -1094,7 +1026,7 @@
           deptsInCollege.forEach(dept => {
             const option = document.createElement('option');
             option.value = dept.id;
-            option.textContent = `${dept.nameKo} (${dept.nameMn})`;
+            option.textContent = `${dept.nameMn} (${dept.nameKo})`;
             if (dept.id === state.selectedDeptId) {
               option.selected = true;
             }
@@ -1105,7 +1037,6 @@
         }
       });
 
-      // 현재 선택된 학과가 필터에 없으면 첫 번째 학과 자동 선택
       if (!filteredDepts.some(d => d.id === state.selectedDeptId) && filteredDepts.length > 0) {
         state.selectedDeptId = filteredDepts[0].id;
         deptSelect.value = state.selectedDeptId;
@@ -1120,89 +1051,110 @@
         state.selectedDeptId = deptSelect.value;
       }
 
-      const dept = DEPARTMENTS_CURRICULUM.find(d => d.id === state.selectedDeptId) || DEPARTMENTS_CURRICULUM[0];
+      const dept = DEPARTMENTS.find(d => d.id === state.selectedDeptId) || DEPARTMENTS[0];
       const container = document.getElementById('curriculum-detail-container');
       if (!container) return;
 
       container.innerHTML = `
-        <div class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm space-y-4">
-          <!-- 학과 타이틀 -->
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+          
+          <!-- Мэргэжлийн гарчиг -->
           <div class="border-b border-slate-100 pb-3 flex items-start justify-between">
             <div>
               <span class="text-[11px] font-semibold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-full inline-block mb-1">
-                ${dept.collegeKo} · ${dept.collegeMn}
+                ${dept.collegeMn} (${dept.collegeKo})
               </span>
               <h3 class="text-base font-extrabold text-slate-900 leading-tight">
-                <span class="text-ko">${dept.nameKo}</span>
-                <span class="text-mn block text-sm font-bold text-slate-700 mt-0.5">${dept.nameMn}</span>
+                ${dept.nameMn}
               </h3>
+              <p class="text-xs font-bold text-slate-600 mt-0.5 font-mono">
+                ${dept.nameKo}
+              </p>
             </div>
-            <a href="${dept.deptUrl}" target="_blank" rel="noopener noreferrer" class="p-2 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 transition-all" title="학과 홈페이지 새 탭으로 열기">
+            <a href="${dept.deptUrl}" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 transition-all" title="Тэнхимийн албан сайт">
               <i data-lucide="globe" class="w-4 h-4"></i>
             </a>
           </div>
 
-          <!-- 유동성 안내 팁 -->
+          <!-- Сэжон хамтарсан хотхоны анхааруулга (хэрэв байгаа бол) -->
+          ${dept.note ? `
+            <div class="p-2.5 bg-sky-50 border border-sky-200 rounded-xl text-xs text-sky-900 flex items-start space-x-2">
+              <i data-lucide="map-pin" class="w-4 h-4 text-sky-600 mt-0.5 flex-shrink-0"></i>
+              <span class="font-medium text-[11px]">${dept.note}</span>
+            </div>
+          ` : ''}
+
+          <!-- Шалгах зааварчилгаа -->
           <div class="p-3 bg-amber-50/90 border border-amber-200 rounded-xl space-y-1 text-xs text-amber-900">
             <div class="flex items-center space-x-1.5 font-bold text-amber-800">
               <i data-lucide="info" class="w-4 h-4 text-amber-600 flex-shrink-0"></i>
-              <span class="text-ko">공식 교육과정 원문 확인 방법</span>
-              <span class="text-mn text-[11px] font-normal"> / Шалгах заавар</span>
+              <span>Хөтөлбөрөө хэрхэн шалгах вэ? (확인 방법)</span>
             </div>
-            <p class="text-[11px] leading-relaxed text-ko">
-              아래 버튼을 눌러 학과 공식 홈페이지에 접속한 후, 상단 메뉴의 <strong>[학사정보] ➔ [교육과정]</strong> 또는 <strong>[이수체계도]</strong>를 클릭하시면 최신 개설 과목을 확인하실 수 있습니다.
-            </p>
-            <p class="text-[11px] leading-relaxed text-mn text-amber-800">
-              Доорх товчийг дарж тэнхимийн албан хуудас руу орсны дараа дээд талын <strong>[학사정보] ➔ [교육과정]</strong> эсвэл <strong>[이수체계도]</strong> цэснээс өөрийн элссэн оны хичээлүүдээ шалгаарай.
+            <p class="text-[11px] leading-relaxed">
+              1. Доорх хөх өнгийн <strong>[Сургалтын албан хөтөлбөр шууд харах]</strong> товчийг дарж тухайн тэнхимийн <strong>[교육과정]</strong> самбар руу шууд орно.<br>
+              2. Өөрийн элссэн оны (жишээ нь: 2026학년도, 2025학년도) сургалтын хөтөлбөрийг сонгон, 1-р дамжаанд үзэх хичээлүүдийнхээ жагсаалтыг татаж авна.
             </p>
           </div>
 
-          <!-- 3대 핵심 바로가기 링크 버튼 -->
+          <!-- Үндсэн холбоосууд -->
           <div class="space-y-2 pt-1">
-            <!-- 1. 학과 공식 홈페이지 바로가기 링크 (100% 정상 작동 검증) -->
-            <a href="${dept.deptUrl}" target="_blank" rel="noopener noreferrer" class="w-full bg-brand-700 hover:bg-brand-800 text-white font-bold py-3 px-4 rounded-xl text-xs flex items-center justify-between shadow-md transition-all group">
+            
+            <!-- 1. Тэнхимийн сургалтын хөтөлбөрийн шууд самбар (100% шалгагдсан) -->
+            <a href="${dept.curriculumUrl}" target="_blank" rel="noopener noreferrer" class="w-full bg-brand-700 hover:bg-brand-800 text-white font-bold py-3 px-4 rounded-xl text-xs flex items-center justify-between shadow-md transition-all group">
               <div class="flex items-center space-x-2.5">
                 <div class="w-7 h-7 rounded-lg bg-white/20 flex items-center justify-center flex-shrink-0">
-                  <i data-lucide="external-link" class="w-3.5 h-3.5 text-white"></i>
+                  <i data-lucide="book-open-check" class="w-4 h-4 text-white"></i>
                 </div>
                 <div class="text-left">
-                  <p class="font-bold text-xs">${dept.nameKo} 공식 홈페이지 바로가기</p>
-                  <p class="text-[10px] text-brand-200 leading-none mt-0.5">${dept.nameMn} тэнхимийн албан сайт руу орох</p>
+                  <p class="font-bold text-xs">${dept.nameKo} албан 교육과정 шууд харах</p>
+                  <p class="text-[10px] text-brand-200 leading-none mt-0.5">Сургалтын хөтөлбөрийн албан самбар луу орох</p>
                 </div>
               </div>
               <i data-lucide="chevron-right" class="w-4 h-4 text-brand-200 group-hover:translate-x-0.5 transition-transform"></i>
             </a>
 
-            <!-- 2. 링크 복사 버튼 (팝업 차단 대비) -->
-            <button onclick="copyDeptUrl('${dept.deptUrl}')" class="w-full bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 font-medium py-2 px-3 rounded-xl text-xs flex items-center justify-center transition-all">
+            <!-- 2. Тэнхимийн албан вэб сайт руу орох -->
+            <a href="${dept.deptUrl}" target="_blank" rel="noopener noreferrer" class="w-full bg-slate-800 hover:bg-slate-700 text-white font-bold py-2.5 px-4 rounded-xl text-xs flex items-center justify-between transition-all">
+              <div class="flex items-center space-x-2.5">
+                <i data-lucide="external-link" class="w-4 h-4 text-slate-300"></i>
+                <div class="text-left">
+                  <p class="font-bold text-xs">${dept.nameKo} албан сайт руу орох</p>
+                  <p class="text-[10px] text-slate-300 leading-none mt-0.5 font-mono">${dept.deptUrl}</p>
+                </div>
+              </div>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+            </a>
+
+            <!-- 3. Линк хуулах товч -->
+            <button onclick="copyDeptLinks('${dept.nameKo}', '${dept.curriculumUrl}', '${dept.deptUrl}')" class="w-full bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 font-medium py-2 px-3 rounded-xl text-xs flex items-center justify-center transition-all">
               <i data-lucide="copy" class="w-3.5 h-3.5 mr-1.5 text-slate-500"></i>
-              <span class="text-ko">홈페이지 주소 복사하기</span>
-              <span class="text-mn ml-1">/ Линк хуулах</span>
+              <span>Энэ тэнхимийн линкүүдийг хуулах (Хөтөлбөр & Сайт)</span>
             </button>
 
-            <!-- 3. 한밭대학교 대학요람(교육과정편람 PDF) 바로가기 -->
+            <!-- 4. Сургуулийн нийт сургалтын хөтөлбөрийн эмхэтгэл PDF татах -->
             <a href="https://www.hanbat.ac.kr/prog/dataDetail/BULLETIN/view.do?pageIndex=1&pageUnit=100&detailNo=131" target="_blank" rel="noopener noreferrer" class="w-full bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-800 font-semibold py-2.5 px-4 rounded-xl text-xs flex items-center justify-between transition-all">
               <div class="flex items-center space-x-2.5">
                 <i data-lucide="file-down" class="w-4 h-4 text-brand-600"></i>
                 <div class="text-left">
-                  <p class="font-bold text-xs">한밭대 전체 대학요람(교육과정편람 PDF)</p>
-                  <p class="text-[10px] text-slate-500 leading-none mt-0.5">Сургуулийн нэгдсэн хөтөлбөрийн лавлах татах</p>
+                  <p class="font-bold text-xs">Ханбат их сургуулийн нэгдсэн хөтөлбөрийн лавлах (대학요람 PDF)</p>
+                  <p class="text-[10px] text-slate-500 leading-none mt-0.5">Бүх салбарын албан хичээлийн төлөвлөгөө</p>
                 </div>
               </div>
               <i data-lucide="external-link" class="w-3.5 h-3.5 text-slate-400"></i>
             </a>
 
-            <!-- 4. 통합학사시스템 -->
-            <a href="https://my.hanbat.ac.kr" target="_blank" rel="noopener noreferrer" class="w-full bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-900 font-medium py-2 px-4 rounded-xl text-xs flex items-center justify-between transition-all">
+            <!-- 5. Хичээл сонголтын систем -->
+            <a href="https://sugang.hanbat.ac.kr/" target="_blank" rel="noopener noreferrer" class="w-full bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-900 font-semibold py-2 px-4 rounded-xl text-xs flex items-center justify-between transition-all">
               <div class="flex items-center space-x-2.5">
-                <i data-lucide="log-in" class="w-4 h-4 text-sky-600"></i>
+                <i data-lucide="log-in" class="w-4 h-4 text-blue-600"></i>
                 <div class="text-left">
-                  <p class="font-semibold text-xs">통합학사시스템 (개인별 이수표 조회)</p>
-                  <p class="text-[10px] text-sky-700 leading-none mt-0.5">Нэгдсэн систем (Хувийн кредитийн түүх)</p>
+                  <p class="font-semibold text-xs">Хичээл сонголтын систем (sugang.hanbat.ac.kr)</p>
+                  <p class="text-[10px] text-blue-700 leading-none mt-0.5">Нэвтэрч хичээл сонголт хийх албан хуудас</p>
                 </div>
               </div>
-              <i data-lucide="external-link" class="w-3.5 h-3.5 text-sky-500"></i>
+              <i data-lucide="external-link" class="w-3.5 h-3.5 text-blue-500"></i>
             </a>
+
           </div>
         </div>
       `;
@@ -1210,19 +1162,14 @@
       lucide.createIcons();
     }
 
-    function copyDeptUrl(url) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).then(() => {
-          alert('학과 주소가 복사되었습니다!\nЛинк хуулагдлаа:\n' + url);
-        }).catch(() => {
-          prompt('학과 공식 주소입니다. 복사하여 사용하세요:', url);
-        });
-      } else {
-        prompt('학과 공식 주소입니다. 복사하여 사용하세요:', url);
-      }
+    function copyDeptLinks(nameKo, curriculumUrl, deptUrl) {
+      const textToCopy = `[Ханбат их сургууль - ${nameKo}]\nСургалтын хөтөлбөр: ${curriculumUrl}\nАлбан сайт: ${deptUrl}`;
+      copyToClipboard(textToCopy, `${nameKo} тэнхимийн линкүүд амжилттай хуулагдлаа!`);
     }
 
-    // [화면 3] 진행 상황 모니터링 & 현황
+    // ==========================================
+    // 6. [Дэлгэц 3] Явцын хяналт рендер
+    // ==========================================
     function renderProgressScreen() {
       const completedCount = state.steps.filter(s => s.completed).length;
       const totalCount = state.steps.length;
@@ -1234,38 +1181,34 @@
       document.getElementById('stat-completed-count').textContent = completedCount;
       document.getElementById('stat-remaining-count').textContent = remainingCount;
 
-      // 다음 할 일 안내
       const nextContainer = document.getElementById('next-action-container');
       const firstUncompleted = state.steps.find(s => !s.completed);
 
       if (!firstUncompleted) {
         nextContainer.innerHTML = `
-          <div class="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-900 text-xs">
-            <p class="font-bold text-sm text-emerald-800">🎉 축하합니다! 모든 수강신청 단계를 완료했습니다.</p>
-            <p class="text-mn font-medium mt-0.5">Баяр хүргэе! Бүх хичээл сонголтын алхмыг дуусгалаа.</p>
-            <p class="mt-1 text-[11px] text-emerald-700">개강 날짜와 강의실을 확인하고 첫 수업에 참석하세요!</p>
+          <div class="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-900 text-xs space-y-1">
+            <p class="font-bold text-sm text-emerald-800">🎉 Баяр хүргэе! Бүх 4 алхмыг дуусгалаа.</p>
+            <p class="text-[11px] text-emerald-700">Та хичээл сонголтын бүх бэлтгэлийг амжилттай хангасан байна. Хичээл эхлэх өдөр танхимын дугаараа шалган суралцаарай!</p>
           </div>
         `;
       } else {
-        const isPulse = completedCount === 0;
         nextContainer.innerHTML = `
-          <div class="p-4 rounded-xl border ${isPulse ? 'bg-blue-50/70 border-brand-300 pulse-card' : 'bg-slate-50 border-slate-200'}">
-            <div class="flex items-center justify-between mb-1">
-              <span class="text-[10px] font-bold uppercase tracking-wider text-brand-700 bg-brand-100 px-2 py-0.5 rounded">
-                ${isPulse ? '첫 단계 집중 권장' : '우선 할 일 / Дараагийн ажил'}
+          <div class="p-3.5 bg-brand-50 border border-brand-200 rounded-xl space-y-2">
+            <div class="flex items-center space-x-2">
+              <span class="w-5 h-5 rounded-full bg-brand-600 text-white text-[11px] font-bold flex items-center justify-center">
+                ${firstUncompleted.id}
               </span>
+              <h5 class="text-xs font-bold text-brand-900">
+                ${firstUncompleted.titleMn}
+              </h5>
             </div>
-            <h5 class="text-sm font-bold text-slate-900 mt-1">
-              <span class="text-ko">${firstUncompleted.titleKo}</span>
-              <span class="text-mn block text-xs font-semibold text-slate-600">${firstUncompleted.titleMn}</span>
-            </h5>
-            <p class="text-xs text-slate-600 mt-1 leading-relaxed">
-              <span class="text-ko">${firstUncompleted.descKo}</span>
-              <span class="text-mn block text-[11px] text-slate-500">${firstUncompleted.descMn}</span>
+            <p class="text-[11px] text-slate-600 leading-relaxed pl-7">
+              ${firstUncompleted.descMn}
             </p>
-            <div class="mt-3 flex space-x-2">
-              <button onclick="toggleStep(${firstUncompleted.id}); renderProgressScreen();" class="flex-1 bg-brand-600 hover:bg-brand-700 text-white font-bold py-2 rounded-lg text-xs shadow-sm transition-all flex items-center justify-center">
-                <i data-lucide="check" class="w-3.5 h-3.5 mr-1"></i> 지금 완료 처리하기
+            <div class="pl-7 pt-1">
+              <button onclick="goToScreen(1)" class="text-xs font-bold text-brand-700 hover:text-brand-900 flex items-center">
+                <span>Зааврыг дагах</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5 ml-1"></i>
               </button>
             </div>
           </div>
@@ -1274,78 +1217,114 @@
       lucide.createIcons();
     }
 
-    // [화면 4] 필수 6대 용어 사전 렌더링
-    function renderTermsScreen(highlightKeyword = null) {
+    // ==========================================
+    // 7. [Дэлгэц 4] Толь бичиг рендер
+    // ==========================================
+    function renderTermsScreen() {
       const container = document.getElementById('terms-container');
+      if (!container) return;
+
       container.innerHTML = '';
 
-      CORE_TERMS.forEach((term, index) => {
-        const isMatched = highlightKeyword && (term.termKo.includes(highlightKeyword) || term.tag.includes(highlightKeyword));
-        const item = document.createElement('div');
-        item.id = `term-item-${index}`;
-        item.className = `p-4 rounded-2xl border transition-all ${
-          isMatched 
-            ? 'bg-amber-50/80 border-amber-400 shadow-md term-highlight' 
-            : 'bg-white border-slate-200/90 shadow-sm hover:border-brand-300'
-        }`;
-        item.innerHTML = `
+      CORE_TERMS.forEach((item, index) => {
+        const card = document.createElement('div');
+        card.id = `term-card-${index}`;
+        card.className = "term-item bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-2 transition-all";
+        
+        card.innerHTML = `
           <div class="flex items-center justify-between">
             <div class="flex items-center space-x-2">
-              <span class="w-5 h-5 rounded-full ${isMatched ? 'bg-amber-500 text-white' : 'bg-brand-100 text-brand-800'} text-[11px] font-bold flex items-center justify-center">
+              <span class="w-6 h-6 rounded-lg bg-brand-100 text-brand-800 text-xs font-bold flex items-center justify-center">
                 ${index + 1}
               </span>
-              <h4 class="text-sm font-bold text-slate-900">
-                <span class="text-ko">${term.termKo}</span>
-                <span class="text-mn block text-xs font-semibold text-brand-700">${term.termMn}</span>
+              <h4 class="text-xs font-bold text-slate-900">
+                ${item.termMn}
               </h4>
             </div>
-            <span class="text-[10px] font-medium bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">
-              ${term.tag}
+            <span class="text-[10px] font-semibold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">
+              ${item.tag}
             </span>
           </div>
-          <div class="p-3 bg-slate-50 rounded-xl text-xs space-y-1.5 border border-slate-100 mt-2">
-            <p class="text-slate-700 leading-relaxed text-ko">
-              <strong class="text-slate-900">뜻:</strong> ${term.descKo}
-            </p>
-            <p class="text-slate-600 leading-relaxed text-mn">
-              <strong class="text-slate-800">Тайлбар:</strong> ${term.descMn}
-            </p>
-          </div>
-        `;
-        container.appendChild(item);
 
-        if (isMatched) {
-          setTimeout(() => {
-            item.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          }, 150);
-        }
+          <div class="bg-slate-50 p-2 rounded-xl text-[11px] font-bold text-brand-900 border border-slate-100">
+            Солонгосоор: <span class="text-brand-700 font-mono">${item.termKo}</span>
+          </div>
+
+          <p class="text-xs text-slate-600 leading-relaxed">
+            ${item.descMn}
+          </p>
+        `;
+        container.appendChild(card);
       });
       lucide.createIcons();
     }
 
     function goToTermsWithKeyword(keyword) {
       goToScreen(4);
-      renderTermsScreen(keyword);
+      setTimeout(() => {
+        const termItems = document.querySelectorAll('.term-item');
+        termItems.forEach(el => {
+          if (el.textContent.includes(keyword)) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            el.classList.add('term-highlight');
+            setTimeout(() => el.classList.remove('term-highlight'), 3000);
+          }
+        });
+      }, 200);
     }
 
     // ==========================================
-    // 5. 초기화 함수
+    // 8. Туслах функцууд (Copy & Modal)
     // ==========================================
-    function resetAllData() {
-      if (confirm('모든 수강신청 체크 상태를 초기화할까요? / Сонголтын тэмдэглэгээг шинэчлэх үү?')) {
-        localStorage.removeItem('monsu_app_state_v5');
-        state.currentScreen = 1;
-        state.steps = JSON.parse(JSON.stringify(DEFAULT_STEPS));
-        saveState();
-        goToScreen(1);
+    function copyToClipboard(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          alert(successMsg || 'Хуулагдлаа!\n' + text);
+        }).catch(() => {
+          prompt('Хуулж авна уу:', text);
+        });
+      } else {
+        prompt('Хуулж авна уу:', text);
       }
     }
 
-    // 앱 시작 시 실행
+    function openImageModal(imageType) {
+      const modal = document.getElementById('image-modal');
+      const imgElem = document.getElementById('modal-image-elem');
+      const titleElem = document.getElementById('modal-image-title');
+
+      if (imageType === 'sugang_info') {
+        imgElem.src = 'assets/sugang_info.jpg';
+        titleElem.textContent = 'Хичээл сонголтын албан тайлбар ба систем (Зураг 2)';
+      } else if (imageType === 'majors_table') {
+        imgElem.src = 'assets/majors_table.jpg';
+        titleElem.textContent = 'Гадаад оюутны элсэлтийн 27 мэргэжлийн албан хүснэгт (Зураг 1)';
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeImageModal() {
+      const modal = document.getElementById('image-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // ==========================================
+    // 9. Аппликейшн эхлүүлэх
+    // ==========================================
+    function renderAll() {
+      renderGuideScreen();
+      renderCurriculumScreen();
+      renderProgressScreen();
+      renderTermsScreen();
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
       loadState();
-      setLanguageMode(state.languageMode || 'both');
-      goToScreen(state.currentScreen || 1);
+      goToScreen(1);
     });
   </script>
 </body>
